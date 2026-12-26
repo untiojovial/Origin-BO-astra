@@ -115,3 +115,21 @@ def id_edit_distance(a, b):
             cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (x != y)))
         prev = cur
     return prev[-1]
+
+
+def block_loss(old, new, k, L, region=None):
+    """D(k) for an insertion of L identical bytes after k bytes (slow reference).
+
+    Old byte p moves to p + L when p >= k. new must cover n + L bytes.
+    """
+    n = sum(old)
+    if sum(new) != n + L:
+        raise ValueError('new segmentation must cover n + L bytes')
+    lo, hi = region if region is not None else (0, n)
+    targets = {frozenset(range(a, b)) for a, b in spans(new)}
+    lost = 0
+    for a, b in spans(old):
+        image = frozenset(p if p < k else p + L for p in range(a, b))
+        if image not in targets:
+            lost += max(0, min(b, hi) - max(a, lo))
+    return lost

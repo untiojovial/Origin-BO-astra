@@ -115,3 +115,38 @@ class Tightness(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class BlockInsertion(unittest.TestCase):
+    """Inserting L identical bytes: only tokens longer than L are incompatible."""
+
+    def test_generalised_lemma(self):
+        from originlab.route import block_profile
+        rng = random.Random(21)
+        top = 6 if FAST else 7
+        for L in (1, 2, 3, 4):
+            for n in range(1, top + 1):
+                for old in compositions(n, tuple(range(1, n + 1))):
+                    news = compositions(n + L, tuple(range(1, n + L + 1)))
+                    for new in (news if len(news) < 80 else rng.sample(news, 80)):
+                        d = block_profile(old, new, L)
+                        self.assertEqual(d, [pv.block_loss(old, new, k, L) for k in range(n + 1)])
+                        long_ = [0]
+                        for m in old:
+                            for _ in range(m):
+                                long_.append(long_[-1] + (m > L))
+                        for i in range(n + 1):
+                            for j in range(i, n + 1):
+                                self.assertGreaterEqual(d[i] + d[j], long_[j] - long_[i])
+
+    def test_aligned_soft_tab_is_free(self):
+        """4-space tokens and 4-space insertions at multiples of 4 lose nothing."""
+        from originlab.route import block_profile
+        from originlab.policies import left, center
+        for w in range(4, 64, 4):
+            for pol in (left, center):
+                d = block_profile(pol(w, 4), pol(w + 4, 4), 4)
+                self.assertTrue(all(d[k] == 0 for k in range(0, w + 1, 4)))
+            d8 = block_profile(left(w, 8), left(w + 4, 8), 4)
+            if w >= 8:
+                self.assertTrue(any(d8[k] > 0 for k in range(0, w + 1, 4)))

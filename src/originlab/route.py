@@ -122,3 +122,30 @@ def score_plan(plan, hist, dist='uniform'):
     worst = sum(c * max(fast_profile(plan[n], plan[n + 1])) for n, c in hist.items()) / total
     tokens = sum(c * len(plan[n]) for n, c in hist.items())
     return dict(avg=avg, risk=risk, worst_mean=worst, tokens=tokens)
+
+
+def block_profile(old, new, L):
+    """D(k), k = 0..n, for an insertion of L bytes (difference arrays)."""
+    n = sum(old)
+    toks, i = set(), 0
+    for m in new:
+        toks.add((i, i + m))
+        i += m
+    if i != n + L:
+        raise ValueError('new segmentation must cover n + L bytes')
+    kept = [0] * (n + 2)
+    a = 0
+    for m in old:
+        b = a + m
+        if (a, b) in toks:
+            kept[b] += m
+            kept[n + 1] -= m
+        if (a + L, b + L) in toks:
+            kept[0] += m
+            kept[a + 1] -= m
+        a = b
+    out, run = [], 0
+    for k in range(n + 1):
+        run += kept[k]
+        out.append(n - run)
+    return out

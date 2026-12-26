@@ -50,6 +50,12 @@ The PDF prints the mean and worst-case bounds without their floor and ceiling br
 
 **Remark 5 (a run inside fixed text, Theorem).** Let `x = L a^n R`. Only the `n + 1` gaps inside the run produce the same edited text, so only they are confused. Count in `D` only the bytes of the run, and let `u` count run bytes whose token has length at least two (the token may leave the run). The proof of Lemma 1 is unchanged: tokens that cross the run boundary are covered by (O1) and (O2) at the same two gaps. Checked on random texts and segmentations (`test_run_inside_text`).
 
+**Lemma 1′ (Theorem, block insertions).** Insert `L ≥ 1` copies of `a` after `k` bytes, so `y = a^(n+L)` and old byte `p` moves to `p + L·[p ≥ k]`. Then `D(i) + D(j) ≥ v(j) − v(i)`, where `v(k)` counts bytes before `k` in tokens of length greater than `L`.
+
+*Proof.* As for Lemma 1, with the shifted image `I + L`; `[a, b)` and `[a + L, b + L)` overlap exactly when `b − a > L`. ∎
+
+Consequence for editors: a soft tab inserts `L = 4` spaces at a multiple of 4. If every indentation token has length at most 4 and the segmentation is aligned to multiples of 4, nothing is lost; tokens of 8 or 16 spaces are incompatible. Checked exhaustively for `L ≤ 4`, `n ≤ 7`, and on aligned policies (`BlockInsertion`).
+
 ## 3. Non-uniform cursor (page 8)
 
 **Proposition 6 (Theorem, weighted bound).** For any law of `K`, with `F(p) = Pr[K ≤ p]`,

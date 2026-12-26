@@ -1,0 +1,466 @@
+{
+ "pypi": {
+  "pallets": [
+   "flask",
+   "jinja2",
+   "click",
+   "werkzeug",
+   "markupsafe",
+   "itsdangerous"
+  ],
+  "encode": [
+   "httpx",
+   "httpcore",
+   "starlette",
+   "uvicorn"
+  ],
+  "pypa": [
+   "packaging",
+   "wheel",
+   "build",
+   "virtualenv",
+   "pipx"
+  ],
+  "pytest-dev": [
+   "pytest",
+   "pluggy",
+   "iniconfig",
+   "pytest-xdist",
+   "execnet"
+  ],
+  "python-attrs": [
+   "attrs",
+   "cattrs"
+  ],
+  "sqlalchemy": [
+   "sqlalchemy",
+   "alembic",
+   "mako"
+  ],
+  "aio-libs": [
+   "aiohttp",
+   "yarl",
+   "multidict",
+   "frozenlist",
+   "aiosignal"
+  ],
+  "django": [
+   "django",
+   "asgiref",
+   "sqlparse"
+  ],
+  "sphinx-doc": [
+   "sphinx",
+   "alabaster"
+  ],
+  "python-babel": [
+   "babel"
+  ],
+  "celery": [
+   "celery",
+   "kombu",
+   "billiard",
+   "vine",
+   "amqp"
+  ],
+  "pygments": [
+   "pygments"
+  ],
+  "docutils": [
+   "docutils"
+  ],
+  "textualize": [
+   "rich",
+   "textual"
+  ],
+  "psf": [
+   "black",
+   "requests"
+  ],
+  "pycqa": [
+   "flake8",
+   "pycodestyle",
+   "pyflakes",
+   "pylint",
+   "astroid",
+   "isort"
+  ],
+  "python-poetry": [
+   "poetry-core",
+   "poetry"
+  ],
+  "jupyter": [
+   "ipython",
+   "traitlets",
+   "jupyter-core",
+   "nbformat"
+  ],
+  "marshmallow-code": [
+   "marshmallow",
+   "webargs"
+  ],
+  "networkx": [
+   "networkx"
+  ],
+  "tornadoweb": [
+   "tornado"
+  ],
+  "twisted": [
+   "twisted",
+   "automat",
+   "constantly",
+   "incremental",
+   "hyperlink"
+  ],
+  "scrapy": [
+   "scrapy",
+   "parsel",
+   "w3lib",
+   "itemadapter"
+  ],
+  "bs4": [
+   "beautifulsoup4",
+   "soupsieve"
+  ],
+  "yaml": [
+   "pyyaml"
+  ],
+  "hukkin": [
+   "tomli"
+  ],
+  "sdispater": [
+   "tomlkit"
+  ],
+  "dateutil": [
+   "python-dateutil"
+  ],
+  "arrow-py": [
+   "arrow"
+  ],
+  "tqdm": [
+   "tqdm"
+  ],
+  "more-itertools": [
+   "more-itertools"
+  ],
+  "hypothesisworks": [
+   "hypothesis"
+  ],
+  "python-typing": [
+   "typing-extensions",
+   "mypy-extensions"
+  ],
+  "nedbat": [
+   "coverage"
+  ],
+  "tox-dev": [
+   "tox",
+   "filelock",
+   "platformdirs"
+  ],
+  "pyinvoke": [
+   "invoke",
+   "fabric",
+   "paramiko"
+  ],
+  "simplejson": [
+   "simplejson"
+  ],
+  "kjd": [
+   "idna"
+  ],
+  "certifi": [
+   "certifi"
+  ],
+  "jawah": [
+   "charset-normalizer"
+  ],
+  "urllib3": [
+   "urllib3"
+  ],
+  "pydantic": [
+   "pydantic"
+  ],
+  "tiangolo": [
+   "fastapi",
+   "typer",
+   "sqlmodel"
+  ],
+  "sympy": [
+   "sympy"
+  ],
+  "giampaolo": [
+   "psutil"
+  ],
+  "jazzband": [
+   "tablib"
+  ],
+  "msgpack": [
+   "msgpack"
+  ],
+  "python-markdown": [
+   "markdown"
+  ],
+  "mkdocs": [
+   "mkdocs"
+  ],
+  "wtforms": [
+   "wtforms"
+  ],
+  "bottlepy": [
+   "bottle"
+  ],
+  "cherrypy": [
+   "cherrypy"
+  ],
+  "falconry": [
+   "falcon"
+  ],
+  "sanic-org": [
+   "sanic"
+  ],
+  "python-trio": [
+   "trio",
+   "outcome",
+   "sniffio"
+  ],
+  "agronholm": [
+   "anyio",
+   "apscheduler",
+   "typeguard"
+  ],
+  "hynek": [
+   "structlog"
+  ],
+  "delgan": [
+   "loguru"
+  ],
+  "python-jsonschema": [
+   "jsonschema",
+   "referencing"
+  ],
+  "pyca": [
+   "cryptography",
+   "pyopenssl",
+   "bcrypt"
+  ],
+  "pexpect": [
+   "pexpect",
+   "ptyprocess"
+  ],
+  "benjaminp": [
+   "six"
+  ],
+  "grahamdumpleton": [
+   "wrapt"
+  ],
+  "micheles": [
+   "decorator"
+  ],
+  "tartley": [
+   "colorama"
+  ],
+  "prompt-toolkit": [
+   "prompt-toolkit"
+  ],
+  "pyparsing": [
+   "pyparsing"
+  ],
+  "grantjenks": [
+   "sortedcontainers",
+   "diskcache"
+  ]
+ },
+ "crates": {
+  "dtolnay": [
+   "serde",
+   "serde_json",
+   "serde_derive",
+   "anyhow",
+   "thiserror",
+   "syn",
+   "quote",
+   "proc-macro2",
+   "itoa",
+   "ryu",
+   "async-trait",
+   "semver",
+   "serde_yaml"
+  ],
+  "tokio-rs": [
+   "tokio",
+   "bytes",
+   "mio",
+   "tracing",
+   "tracing-subscriber",
+   "axum",
+   "tower",
+   "prost"
+  ],
+  "hyperium": [
+   "hyper",
+   "http",
+   "h2",
+   "http-body"
+  ],
+  "burntsushi": [
+   "memchr",
+   "walkdir",
+   "csv",
+   "aho-corasick",
+   "bstr",
+   "byteorder"
+  ],
+  "rust-lang": [
+   "regex",
+   "regex-syntax",
+   "log",
+   "libc",
+   "cc",
+   "hashbrown",
+   "futures"
+  ],
+  "rust-random": [
+   "rand",
+   "rand_core",
+   "rand_chacha",
+   "getrandom"
+  ],
+  "indexmap-rs": [
+   "indexmap"
+  ],
+  "servo": [
+   "smallvec",
+   "url",
+   "percent-encoding",
+   "form_urlencoded"
+  ],
+  "amanieu": [
+   "parking_lot",
+   "parking_lot_core",
+   "lock_api"
+  ],
+  "crossbeam-rs": [
+   "crossbeam",
+   "crossbeam-channel",
+   "crossbeam-utils",
+   "crossbeam-epoch",
+   "crossbeam-deque"
+  ],
+  "rayon-rs": [
+   "rayon",
+   "rayon-core"
+  ],
+  "clap-rs": [
+   "clap",
+   "clap_builder",
+   "clap_derive",
+   "clap_lex"
+  ],
+  "rust-itertools": [
+   "itertools"
+  ],
+  "matklad": [
+   "once_cell"
+  ],
+  "rust-lang-nursery": [
+   "lazy_static"
+  ],
+  "bitflags": [
+   "bitflags"
+  ],
+  "rust-num": [
+   "num-traits",
+   "num-integer",
+   "num-bigint"
+  ],
+  "chronotope": [
+   "chrono"
+  ],
+  "time-rs": [
+   "time"
+  ],
+  "uuid-rs": [
+   "uuid"
+  ],
+  "marshallpierce": [
+   "base64"
+  ],
+  "rustcrypto": [
+   "sha2",
+   "digest",
+   "aes",
+   "cipher",
+   "block-buffer"
+  ],
+  "seanmonstar": [
+   "reqwest",
+   "httparse",
+   "want",
+   "warp"
+  ],
+  "rust-bakery": [
+   "nom"
+  ],
+  "pest-parser": [
+   "pest",
+   "pest_derive"
+  ],
+  "toml-rs": [
+   "toml",
+   "toml_edit"
+  ],
+  "stebalien": [
+   "tempfile"
+  ],
+  "rust-cli": [
+   "env_logger"
+  ],
+  "rustls": [
+   "rustls"
+  ],
+  "image-rs": [
+   "image",
+   "png"
+  ],
+  "bincode-org": [
+   "bincode"
+  ],
+  "tkaitchuck": [
+   "ahash"
+  ],
+  "xacrimon": [
+   "dashmap"
+  ],
+  "unicode-rs": [
+   "unicode-width",
+   "unicode-segmentation",
+   "unicode-normalization"
+  ],
+  "gimli-rs": [
+   "gimli",
+   "addr2line"
+  ],
+  "nix-rust": [
+   "nix"
+  ],
+  "notify-rs": [
+   "notify"
+  ],
+  "sfackler": [
+   "postgres",
+   "tokio-postgres"
+  ],
+  "diesel-rs": [
+   "diesel"
+  ],
+  "actix": [
+   "actix-web",
+   "actix-rt"
+  ],
+  "peternator7": [
+   "strum",
+   "strum_macros"
+  ]
+ }
+}
