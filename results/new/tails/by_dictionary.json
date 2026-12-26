@@ -1,0 +1,1039 @@
+[
+ {
+  "source": "uniform",
+  "rules": [
+   "aa"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ab"
+  ],
+  "rate": 0.0,
+  "multiplicity": 0,
+  "roots_on_circle": 0,
+  "predicted": 0.0,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ba"
+  ],
+  "rate": 0.0,
+  "multiplicity": 0,
+  "roots_on_circle": 0,
+  "predicted": 0.0,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "bb"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "aa",
+   "ab"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "aa",
+   "ba"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "aa",
+   "bb"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ab",
+   "aa"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ab",
+   "ba"
+  ],
+  "rate": 0.0,
+  "multiplicity": 0,
+  "roots_on_circle": 0,
+  "predicted": 0.0,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ab",
+   "bb"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ba",
+   "aa"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ba",
+   "ab"
+  ],
+  "rate": 0.0,
+  "multiplicity": 0,
+  "roots_on_circle": 0,
+  "predicted": 0.0,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ba",
+   "bb"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "bb",
+   "aa"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "bb",
+   "ab"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "bb",
+   "ba"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "aa",
+   "ab",
+   "ba"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "aa",
+   "ab",
+   "bb"
+  ],
+  "rate": 0.5,
+  "multiplicity": 2,
+  "roots_on_circle": 2,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "aa",
+   "ba",
+   "ab"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "aa",
+   "ba",
+   "bb"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "aa",
+   "bb",
+   "ab"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "aa",
+   "bb",
+   "ba"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ab",
+   "aa",
+   "ba"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ab",
+   "aa",
+   "bb"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ab",
+   "ba",
+   "aa"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ab",
+   "ba",
+   "bb"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ab",
+   "bb",
+   "aa"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ab",
+   "bb",
+   "ba"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ba",
+   "aa",
+   "ab"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ba",
+   "aa",
+   "bb"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ba",
+   "ab",
+   "aa"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ba",
+   "ab",
+   "bb"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ba",
+   "bb",
+   "aa"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ba",
+   "bb",
+   "ab"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "bb",
+   "aa",
+   "ab"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "bb",
+   "aa",
+   "ba"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "bb",
+   "ab",
+   "aa"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "bb",
+   "ab",
+   "ba"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "bb",
+   "ba",
+   "aa"
+  ],
+  "rate": 0.5,
+  "multiplicity": 2,
+  "roots_on_circle": 2,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "bb",
+   "ba",
+   "ab"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "aa",
+   "ab",
+   "ba",
+   "bb"
+  ],
+  "rate": 0.5,
+  "multiplicity": 2,
+  "roots_on_circle": 2,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "aa",
+   "ab",
+   "bb",
+   "ba"
+  ],
+  "rate": 0.5,
+  "multiplicity": 2,
+  "roots_on_circle": 2,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "aa",
+   "ba",
+   "ab",
+   "bb"
+  ],
+  "rate": 0.5,
+  "multiplicity": 2,
+  "roots_on_circle": 2,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "aa",
+   "ba",
+   "bb",
+   "ab"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "aa",
+   "bb",
+   "ab",
+   "ba"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "aa",
+   "bb",
+   "ba",
+   "ab"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ab",
+   "aa",
+   "ba",
+   "bb"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ab",
+   "aa",
+   "bb",
+   "ba"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ab",
+   "ba",
+   "aa",
+   "bb"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ab",
+   "ba",
+   "bb",
+   "aa"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ab",
+   "bb",
+   "aa",
+   "ba"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ab",
+   "bb",
+   "ba",
+   "aa"
+  ],
+  "rate": 0.5,
+  "multiplicity": 2,
+  "roots_on_circle": 2,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ba",
+   "aa",
+   "ab",
+   "bb"
+  ],
+  "rate": 0.5,
+  "multiplicity": 2,
+  "roots_on_circle": 2,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ba",
+   "aa",
+   "bb",
+   "ab"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ba",
+   "ab",
+   "aa",
+   "bb"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ba",
+   "ab",
+   "bb",
+   "aa"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ba",
+   "bb",
+   "aa",
+   "ab"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ba",
+   "bb",
+   "ab",
+   "aa"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "bb",
+   "aa",
+   "ab",
+   "ba"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "bb",
+   "aa",
+   "ba",
+   "ab"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "bb",
+   "ab",
+   "aa",
+   "ba"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "bb",
+   "ab",
+   "ba",
+   "aa"
+  ],
+  "rate": 0.5,
+  "multiplicity": 2,
+  "roots_on_circle": 2,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "bb",
+   "ba",
+   "aa",
+   "ab"
+  ],
+  "rate": 0.5,
+  "multiplicity": 2,
+  "roots_on_circle": 2,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "bb",
+   "ba",
+   "ab",
+   "aa"
+  ],
+  "rate": 0.5,
+  "multiplicity": 2,
+  "roots_on_circle": 2,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ab",
+   "\\u0100\\u0100",
+   "bb"
+  ],
+  "rate": 0.5000000000000001,
+  "multiplicity": 1,
+  "roots_on_circle": 2,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "markov",
+  "rules": [
+   "ab",
+   "\\u0100\\u0100",
+   "bb"
+  ],
+  "rate": 0.6324555320336757,
+  "multiplicity": 1,
+  "roots_on_circle": 2,
+  "predicted": 0.6324555320336759,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "aa",
+   "\\u0100\\u0100"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "markov",
+  "rules": [
+   "aa",
+   "\\u0100\\u0100"
+  ],
+  "rate": 0.3333333333333333,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.3333333333333333,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "aa",
+   "bb",
+   "\\u0100\\u0101"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "markov",
+  "rules": [
+   "aa",
+   "bb",
+   "\\u0100\\u0101"
+  ],
+  "rate": 0.4,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.4,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "ab",
+   "ba",
+   "\\u0100\\u0101"
+  ],
+  "rate": 0.0,
+  "multiplicity": 0,
+  "roots_on_circle": 0,
+  "predicted": 0.0,
+  "match": true
+ },
+ {
+  "source": "markov",
+  "rules": [
+   "ab",
+   "ba",
+   "\\u0100\\u0101"
+  ],
+  "rate": 0.0,
+  "multiplicity": 0,
+  "roots_on_circle": 0,
+  "predicted": 0.0,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "aa",
+   "\\u0100a"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "markov",
+  "rules": [
+   "aa",
+   "\\u0100a"
+  ],
+  "rate": 0.3333333333333333,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.3333333333333333,
+  "match": true
+ },
+ {
+  "source": "uniform",
+  "rules": [
+   "aa",
+   "a\\u0100",
+   "\\u0100\\u0100"
+  ],
+  "rate": 0.5,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.5,
+  "match": true
+ },
+ {
+  "source": "markov",
+  "rules": [
+   "aa",
+   "a\\u0100",
+   "\\u0100\\u0100"
+  ],
+  "rate": 0.3333333333333333,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.3333333333333333,
+  "match": true
+ },
+ {
+  "source": "markov",
+  "rules": [
+   "aa",
+   "ab",
+   "bb"
+  ],
+  "rate": 0.4,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.4,
+  "match": true
+ },
+ {
+  "source": "markov",
+  "rules": [
+   "aa",
+   "bb",
+   "ab"
+  ],
+  "rate": 0.4,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.4,
+  "match": true
+ },
+ {
+  "source": "markov",
+  "rules": [
+   "bb",
+   "aa"
+  ],
+  "rate": 0.4,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.4,
+  "match": true
+ },
+ {
+  "source": "markov",
+  "rules": [
+   "aa"
+  ],
+  "rate": 0.3333333333333333,
+  "multiplicity": 1,
+  "roots_on_circle": 1,
+  "predicted": 0.3333333333333333,
+  "match": true
+ }
+]

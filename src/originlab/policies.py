@@ -64,6 +64,26 @@ def compositions(n, parts):
     return tuple(out)
 
 
+def compositions_k(n, k, parts):
+    """Compositions of n into exactly k parts from `parts`, generated lazily."""
+    parts = tuple(sorted(parts))
+    lo, hi = parts[0], parts[-1]
+
+    def rec(n, k):
+        if k == 0:
+            if n == 0:
+                yield ()
+            return
+        if n < k * lo or n > k * hi:
+            return
+        for x in parts:
+            if x > n:
+                break
+            for rest in rec(n - x, k - 1):
+                yield (x,) + rest
+    return rec(n, k)
+
+
 POLICIES = {
     'left': left,
     'right': right,

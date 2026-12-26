@@ -71,3 +71,23 @@ def best_new(old, prob, parts, tokens=None, lam=F(0)):
     value, plan = V[N][t]
     preserved = value + F(lam) * t
     return n - preserved, plan
+
+
+def best_new_free(old, prob, parts):
+    """min over every composition Q of n + 1 (parts allowed) of E[D]; no token count."""
+    n = sum(old)
+    N = n + 1
+    reward = interval_rewards(old, prob)
+    V = [None] * (N + 1)
+    V[0] = F(0)
+    for j in range(1, N + 1):
+        best = None
+        for L in parts:
+            i = j - L
+            if i < 0 or V[i] is None:
+                continue
+            v = V[i] + reward.get((i, j), F(0))
+            if best is None or v > best:
+                best = v
+        V[j] = best
+    return n - V[N]

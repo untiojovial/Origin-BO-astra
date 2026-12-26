@@ -1,0 +1,40 @@
+# Exact tails: minimal recurrences against the page-15 prediction
+
+N = 64 terms per case, exact rationals; 160 cases (0 s).
+
+- recurrence verified on all remaining terms (2L + 4 <= N): 160/160
+- dominant modulus equals max lambda(t) over effective self-pairs: 135/160
+- cases with S(n) = 0 eventually (finite radius): 33
+
+Letter drawn with full support (max over the prepended letter): 80/80 dictionaries match the predicted rate; 10 have a repeated dominant root (polynomial factor) and 2 have several distinct roots on the dominant circle.
+
+- dominant root repeated (polynomial factor), per letter: 12
+
+| source | rules | a | order | modulus | mult. | predicted | match |
+|---|---|---|---|---|---|---|---|
+CHECK uniform ['aa'] b 0 None 0 0.5
+CHECK uniform ['bb'] a 0 None 0 0.5
+CHECK uniform ['aa', 'ab'] b 0 None 0 0.5
+CHECK uniform ['aa', 'ba'] b 1 0.0 1 0.5
+CHECK uniform ['ab', 'aa'] b 0 None 0 0.5
+CHECK uniform ['ba', 'bb'] a 0 None 0 0.5
+CHECK uniform ['bb', 'ab'] a 1 0.0 1 0.5
+CHECK uniform ['bb', 'ba'] a 0 None 0 0.5
+CHECK uniform ['aa', 'ab', 'ba'] b 0 None 0 0.5
+CHECK uniform ['aa', 'ba', 'ab'] b 2 0.0 2 0.5
+CHECK uniform ['ab', 'aa', 'ba'] b 1 0.0 1 0.5
+CHECK uniform ['ba', 'bb', 'ab'] a 1 0.0 1 0.5
+CHECK uniform ['bb', 'ab', 'ba'] a 2 0.0 2 0.5
+CHECK uniform ['bb', 'ba', 'ab'] a 0 None 0 0.5
+CHECK markov ['ab', '\\u0100\\u0100', 'bb'] b 1 0.4 1 0.6324555320336759
+CHECK uniform ['aa', '\\u0100\\u0100'] b 0 None 0 0.5
+CHECK markov ['aa', '\\u0100\\u0100'] b 0 None 0 0.3333333333333333
+CHECK markov ['aa', 'bb', '\\u0100\\u0101'] a 3 0.3333333333333333 1 0.4
+CHECK uniform ['aa', '\\u0100a'] b 0 None 0 0.5
+CHECK markov ['aa', '\\u0100a'] b 0 None 0 0.3333333333333333
+CHECK uniform ['aa', 'a\\u0100', '\\u0100\\u0100'] b 0 None 0 0.5
+CHECK markov ['aa', 'a\\u0100', '\\u0100\\u0100'] b 0 None 0 0.3333333333333333
+CHECK markov ['aa', 'bb', 'ab'] a 2 0.3333333333333333 1 0.4
+CHECK markov ['bb', 'aa'] a 1 0.3333333333333333 1 0.4
+CHECK markov ['aa'] b 0 None 0 0.3333333333333333
+exit 0
