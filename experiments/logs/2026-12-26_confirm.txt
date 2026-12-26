@@ -1,0 +1,187 @@
+confirm actix-rt@crates 1370
+confirm actix-web@crates 26267
+confirm aes@crates 2903
+confirm ahash@crates 4105
+confirm aho-corasick@crates 16136
+confirm aiohttp@pypi 74240
+confirm aiosignal@pypi 232
+confirm alabaster@pypi 124
+confirm alembic@pypi 48321
+confirm anyio@pypi 25471
+confirm apscheduler@pypi 8186
+confirm astroid@pypi 45870
+confirm axum@crates 12172
+confirm base64@crates 6352
+confirm beautifulsoup4@pypi 14354
+confirm bincode@crates 0
+confirm bitflags@crates 4156
+confirm black@pypi 14278
+confirm block-buffer@crates 844
+confirm bstr@crates 8895
+confirm byteorder@crates 5134
+confirm bytes@crates 10155
+confirm cc@crates 11418
+confirm certifi@pypi 114
+confirm cipher@crates 1945
+confirm colorama@pypi 1313
+confirm coverage@pypi 39767
+confirm csv@crates 9697
+confirm dashmap@crates 3267
+confirm diesel@crates 43663
+confirm digest@crates 2078
+confirm diskcache@pypi 6730
+confirm docutils@pypi 39625
+confirm env_logger@crates 2012
+confirm execnet@pypi 5307
+confirm fabric@pypi 6657
+confirm falcon@pypi 33167
+confirm fastapi@pypi 13083
+confirm flake8@pypi 3475
+confirm frozenlist@pypi 893
+confirm futures@crates 6218
+confirm hashbrown@crates 19466
+confirm hypothesis@pypi 40843
+confirm image@crates 28015
+confirm indexmap@crates 11073
+confirm iniconfig@pypi 620
+confirm invoke@pypi 14615
+confirm ipython@pypi 48561
+confirm isort@pypi 21540
+confirm jupyter-core@pypi 2680
+confirm lazy_static@crates 212
+confirm libc@crates 32565
+confirm lock_api@crates 6049
+confirm log@crates 3651
+confirm loguru@pypi 4439
+confirm mako@pypi 15386
+confirm markdown@pypi 20618
+confirm marshmallow@pypi 11535
+confirm memchr@crates 11573
+confirm mio@crates 9653
+confirm mkdocs@pypi 14754
+confirm msgpack@pypi 2406
+confirm multidict@pypi 15740
+confirm mypy-extensions@pypi 318
+confirm nbformat@pypi 5278
+confirm outcome@pypi 497
+confirm paramiko@pypi 21454
+confirm parking_lot@crates 4075
+confirm parking_lot_core@crates 2771
+confirm pluggy@pypi 4819
+confirm png@crates 10699
+confirm poetry-core@pypi 17916
+confirm poetry@pypi 26222
+confirm postgres@crates 2253
+confirm prompt-toolkit@pypi 22628
+confirm prost@crates 2211
+confirm psutil@pypi 20752
+confirm pycodestyle@pypi 3163
+confirm pydantic@pypi 51450
+confirm pyflakes@pypi 8285
+confirm pylint@pypi 5917
+confirm pyparsing@pypi 36199
+confirm pytest-xdist@pypi 7285
+confirm pytest@pypi 63622
+confirm pyyaml@pypi 7555
+confirm rayon-core@crates 4532
+confirm rayon@crates 18883
+confirm regex-syntax@crates 53278
+confirm regex@crates 8342
+confirm requests@pypi 8546
+confirm sha2@crates 2374
+confirm simplejson@pypi 5769
+confirm sniffio@pypi 154
+confirm sortedcontainers@pypi 2939
+confirm soupsieve@pypi 17132
+confirm sphinx@pypi 28593
+confirm sqlalchemy@pypi 143868
+confirm sqlmodel@pypi 8595
+confirm strum@crates 65
+confirm strum_macros@crates 2473
+confirm sympy@pypi 67499
+confirm time@crates 35335
+confirm tokio-postgres@crates 9503
+confirm tokio@crates 38198
+confirm tomli@pypi 660
+confirm tornado@pypi 40215
+confirm tower@crates 8602
+confirm tracing-subscriber@crates 20071
+confirm tracing@crates 7557
+confirm traitlets@pypi 12078
+confirm trio@pypi 35137
+confirm typeguard@pypi 7734
+confirm typer@pypi 8201
+confirm typing-extensions@pypi 11124
+confirm unicode-normalization@crates 926
+confirm unicode-segmentation@crates 8637
+confirm unicode-width@crates 2854
+confirm walkdir@crates 13405
+confirm webargs@pypi 4367
+confirm yarl@pypi 7878
+{
+ "projects": 119,
+ "python": 68,
+ "rust": 51,
+ "best_cpu_s": 168.770691467,
+ "H1": {
+  "outcome": "route8 - centre8, mean D, unit-uniform",
+  "mean": -0.16640146313868093,
+  "ci90": [
+   -0.18289070319732487,
+   -0.149912223080037
+  ],
+  "ci95": [
+   -0.18609733429394587,
+   -0.14670559198341598
+  ],
+  "bootstrap95": [
+   -0.18652272643796905,
+   -0.14692675605384015
+  ],
+  "p_superiority": 3.1106275574780135e-33,
+  "margin": 0.25,
+  "equivalent": true,
+  "materially_superior": false,
+  "sd": 0.10849850991883773,
+  "zero_differences": 7
+ },
+ "S1": {
+  "outcome": "1 - centre4/left4, mean D, unit-uniform",
+  "projects": 119,
+  "mean": 0.26159201247501224,
+  "ci95": [
+   0.25308843754931265,
+   0.2700955874007118
+  ],
+  "bootstrap95": [
+   0.25313285735834334,
+   0.2697641811123023
+  ],
+  "p_greater_than_0": 0.0
+ },
+ "H1_pypi": {
+  "mean": -0.1739378362427864,
+  "lo95": -0.19775343755558883,
+  "hi95": -0.15012223492998394
+ },
+ "S1_pypi": {
+  "mean": 0.28086512883660786,
+  "lo95": 0.2712358322259005,
+  "hi95": 0.29049442544731524
+ },
+ "H1_crates": {
+  "mean": -0.15635296566654033,
+  "lo95": -0.1903712298781929,
+  "hi95": -0.12233470145488776
+ },
+ "S1_crates": {
+  "mean": 0.23589452399288469,
+  "lo95": 0.22370234363887193,
+  "hi95": 0.24808670434689745
+ }
+}
+
+real	21m39.621s
+user	21m36.901s
+sys	0m1.012s
+exit 0

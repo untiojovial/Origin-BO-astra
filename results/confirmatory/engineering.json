@@ -1,0 +1,370 @@
+{
+ "documents": [
+  {
+   "project": "sympy",
+   "path": "sympy-1.14.0/sympy/utilities/tests/test_codegen_julia.py",
+   "lines": 552
+  },
+  {
+   "project": "diskcache",
+   "path": "diskcache-5.6.4/diskcache/djangocache.py",
+   "lines": 356
+  },
+  {
+   "project": "execnet",
+   "path": "execnet-2.1.2/testing/test_gateway.py",
+   "lines": 569
+  },
+  {
+   "project": "dashmap",
+   "path": "dashmap-6.2.1/src/lock.rs",
+   "lines": 259
+  },
+  {
+   "project": "ipython",
+   "path": "ipython-9.19.1/IPython/core/magics/execution.py",
+   "lines": 1429
+  },
+  {
+   "project": "tracing-subscriber",
+   "path": "tracing-subscriber-0.3.24/tests/option.rs",
+   "lines": 243
+  },
+  {
+   "project": "pydantic",
+   "path": "pydantic-2.14.4/pydantic/v1/class_validators.py",
+   "lines": 305
+  },
+  {
+   "project": "docutils",
+   "path": "docutils-0.23.2/test/test_writers/test_latex2e_parts.py",
+   "lines": 809
+  },
+  {
+   "project": "sqlalchemy",
+   "path": "sqlalchemy-2.1.10/test/ext/test_baked.py",
+   "lines": 853
+  },
+  {
+   "project": "ipython",
+   "path": "ipython-9.19.1/IPython/core/latex_symbols.py",
+   "lines": 1299
+  },
+  {
+   "project": "sympy",
+   "path": "sympy-1.14.0/sympy/printing/pretty/stringpict.py",
+   "lines": 459
+  },
+  {
+   "project": "sqlalchemy",
+   "path": "sqlalchemy-2.1.10/lib/sqlalchemy/testing/plugin/plugin_base.py",
+   "lines": 657
+  },
+  {
+   "project": "libc",
+   "path": "libc-0.2.192/src/unix/linux_like/l4re/mod.rs",
+   "lines": 231
+  },
+  {
+   "project": "sympy",
+   "path": "sympy-1.14.0/sympy/polys/tests/test_euclidtools.py",
+   "lines": 465
+  },
+  {
+   "project": "tokio",
+   "path": "tokio-1.55.0/src/signal/registry.rs",
+   "lines": 237
+  },
+  {
+   "project": "docutils",
+   "path": "docutils-0.23.2/test/test_transforms/test_substitutions.py",
+   "lines": 368
+  },
+  {
+   "project": "sympy",
+   "path": "sympy-1.14.0/sympy/polys/puiseux.py",
+   "lines": 667
+  },
+  {
+   "project": "typer",
+   "path": "typer-0.29.5/typer/core.py",
+   "lines": 1157
+  },
+  {
+   "project": "poetry",
+   "path": "poetry-2.5.3/src/poetry/console/commands/add.py",
+   "lines": 396
+  },
+  {
+   "project": "docutils",
+   "path": "docutils-0.23.2/test/test_parsers/test_rst/test_bullet_lists.py",
+   "lines": 203
+  }
+ ],
+ "edits_per_document": 300,
+ "check": {
+  "native256/fenwick": {
+   "edits_checked": 6000,
+   "mismatches": 0
+  },
+  "native256/eager": {
+   "edits_checked": 6000,
+   "mismatches": 0
+  },
+  "centre4/fenwick": {
+   "edits_checked": 6000,
+   "mismatches": 0
+  },
+  "centre4/eager": {
+   "edits_checked": 6000,
+   "mismatches": 0
+  }
+ },
+ "timing": {
+  "native256/fenwick": {
+   "wall_us": {
+    "p50": 69.78150031500263,
+    "p95": 105.20969972276362,
+    "p99": 124.39724009709607,
+    "mean": 73.76122681944253
+   },
+   "cpu_us": {
+    "p50": 69.88100000171471,
+    "p95": 105.55215000778162,
+    "p99": 123.82852999962779,
+    "mean": 73.8629835003574
+   },
+   "reread_bytes": {
+    "p50": 34.0,
+    "p95": 78.0,
+    "p99": 95.0,
+    "mean": 37.18
+   },
+   "writes": {
+    "p50": 17.0,
+    "p95": 45.0,
+    "p99": 59.0,
+    "mean": 19.965333333333334
+   }
+  },
+  "native256/eager": {
+   "wall_us": {
+    "p50": 215.77799952865462,
+    "p95": 747.7870998172875,
+    "p99": 1108.446230446134,
+    "mean": 275.51568816579675
+   },
+   "cpu_us": {
+    "p50": 216.00499999863132,
+    "p95": 748.6970999920574,
+    "p99": 1109.365980013024,
+    "mean": 275.78189049984303
+   },
+   "reread_bytes": {
+    "p50": 34.0,
+    "p95": 78.0,
+    "p99": 95.0,
+    "mean": 37.18
+   },
+   "writes": {
+    "p50": 4256.5,
+    "p95": 16993.25,
+    "p99": 26207.09,
+    "mean": 5688.8885
+   }
+  },
+  "native256/full": {
+   "wall_us": {
+    "p50": 6702.293999751419,
+    "p95": 30574.353699284988,
+    "p99": 45282.340820085665,
+    "mean": 10488.807316003053
+   },
+   "cpu_us": {
+    "p50": 6709.07049999414,
+    "p95": 30578.708149994327,
+    "p99": 45289.864459996345,
+    "mean": 10482.594360333129
+   },
+   "reread_bytes": {
+    "p50": 18926.5,
+    "p95": 47701.75,
+    "p99": 64618.01,
+    "mean": 21183.55
+   },
+   "writes": {
+    "p50": 9513.5,
+    "p95": 21715.8,
+    "p99": 30932.01,
+    "mean": 10829.736666666666
+   }
+  },
+  "centre4/fenwick": {
+   "wall_us": {
+    "p50": 44.260499635129236,
+    "p95": 67.91395030631975,
+    "p99": 86.27763026197499,
+    "mean": 46.4803106619911
+   },
+   "cpu_us": {
+    "p50": 44.36850002775827,
+    "p95": 68.03460001094663,
+    "p99": 86.50645000273016,
+    "mean": 46.584897833450135
+   },
+   "reread_bytes": {
+    "p50": 34.0,
+    "p95": 78.0,
+    "p99": 95.0,
+    "mean": 37.18
+   },
+   "writes": {
+    "p50": 18.0,
+    "p95": 46.0,
+    "p99": 60.0,
+    "mean": 20.923833333333334
+   }
+  },
+  "centre4/eager": {
+   "wall_us": {
+    "p50": 218.70299997317488,
+    "p95": 763.4503002009296,
+    "p99": 1140.033080619105,
+    "mean": 286.0944163412569
+   },
+   "cpu_us": {
+    "p50": 218.93749999435386,
+    "p95": 764.3570999988469,
+    "p99": 1142.2652200224093,
+    "mean": 286.4089971665275
+   },
+   "reread_bytes": {
+    "p50": 34.0,
+    "p95": 78.0,
+    "p99": 95.0,
+    "mean": 37.18
+   },
+   "writes": {
+    "p50": 4455.0,
+    "p95": 17850.4,
+    "p99": 28132.02,
+    "mean": 6001.142666666667
+   }
+  },
+  "centre4/full": {
+   "wall_us": {
+    "p50": 5537.969000215526,
+    "p95": 24764.446249355384,
+    "p99": 39640.840359588765,
+    "mean": 7987.230535832168
+   },
+   "cpu_us": {
+    "p50": 5541.4619999965,
+    "p95": 24668.411600001145,
+    "p99": 39501.43440997295,
+    "mean": 7979.084649166993
+   },
+   "reread_bytes": {
+    "p50": 18926.5,
+    "p95": 47701.75,
+    "p99": 64618.01,
+    "mean": 21183.55
+   },
+   "writes": {
+    "p50": 9959.0,
+    "p95": 23433.35,
+    "p99": 33114.01,
+    "mean": 11403.883166666667
+   }
+  }
+ },
+ "memory": {
+  "native256/fenwick": {
+   "peak_extra_bytes_mean": 42320,
+   "net_new_blocks_mean": 185.4
+  },
+  "native256/eager": {
+   "peak_extra_bytes_mean": 70314,
+   "net_new_blocks_mean": 902
+  },
+  "native256/full": {
+   "peak_extra_bytes_mean": 1081234.4,
+   "net_new_blocks_mean": 1074.4
+  },
+  "centre4/fenwick": {
+   "peak_extra_bytes_mean": 42137.6,
+   "net_new_blocks_mean": 170.2
+  },
+  "centre4/eager": {
+   "peak_extra_bytes_mean": 70154,
+   "net_new_blocks_mean": 882
+  },
+  "centre4/full": {
+   "peak_extra_bytes_mean": 1102171,
+   "net_new_blocks_mean": 1076.4
+  }
+ },
+ "provenance": {
+  "native256": {
+   "D": {
+    "p50": 4.0,
+    "p95": 16.0,
+    "p99": 24.0,
+    "mean": 5.226166666666667
+   },
+   "fragments": {
+    "p50": 1.0,
+    "p95": 1.0,
+    "p99": 1.0,
+    "mean": 0.7338333333333333
+   },
+   "window": {
+    "p50": 4.0,
+    "p95": 16.0,
+    "p99": 24.0,
+    "mean": 5.226166666666667
+   },
+   "share_two_or_more_fragments": 0,
+   "window_minus_D": {
+    "p50": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "mean": 0
+   }
+  },
+  "centre4": {
+   "D": {
+    "p50": 4.0,
+    "p95": 8.0,
+    "p99": 12.0,
+    "mean": 3.0023333333333335
+   },
+   "fragments": {
+    "p50": 1.0,
+    "p95": 1.0,
+    "p99": 1.0,
+    "mean": 0.7291666666666666
+   },
+   "window": {
+    "p50": 4.0,
+    "p95": 8.0,
+    "p99": 12.0,
+    "mean": 3.0023333333333335
+   },
+   "share_two_or_more_fragments": 0,
+   "window_minus_D": {
+    "p50": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "mean": 0
+   }
+  }
+ },
+ "policy_cost": {
+  "route8_build_cpu_s": 0.02206776700006685,
+  "route8_lookup_us": 0.016503480001119897,
+  "centre8_compute_us": 0.7654768800057354,
+  "route_table_entries": 34,
+  "route_table_tokens": 105
+ }
+}

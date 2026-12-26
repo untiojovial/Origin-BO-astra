@@ -1,0 +1,32 @@
+{
+ "confirm_lines": 20000,
+ "confirm_optimum": "RRLLLLLL",
+ "methods": {
+  "random": {
+   "mean_confirm_J": 0.5243885873728952,
+   "mean_regret": 0.0005604070672681049,
+   "distinct_plans": 29
+  },
+  "gp": {
+   "mean_confirm_J": 0.5252109723924365,
+   "mean_regret": 0.0013827920868094805,
+   "distinct_plans": 34
+  },
+  "flips": {
+   "mean_confirm_J": 0.5238281803056271,
+   "mean_regret": 0.0,
+   "distinct_plans": 1
+  }
+ },
+ "canonical_LLLLLLLL": {
+  "rate": 0.5215136944999841,
+  "p8": 0.2641,
+  "mean": 3.5957,
+  "loss": 0.6102906944999841
+ }
+}
+
+real	3m31.501s
+user	3m31.046s
+sys	0m0.263s
+exit 0

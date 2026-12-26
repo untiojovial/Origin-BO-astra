@@ -1,3 +1,6 @@
 {"stage": "prepare", "status": "ok", "time": "2026-12-26T12:30:35Z", "python": "3.12.3", "seed": 20261226, "argv": ["experiments/confirmatory/analyze.py", "prepare"]}
 {"stage": "search-prepare", "status": "failed", "time": "2026-12-26T12:35:10Z", "python": "3.12.3", "seed": 20261226, "argv": ["experiments/confirmatory/search.py", "prepare"], "error": "AttributeError(\"module 'search' has no attribute 'loadmod'\")"}
 {"stage": "search-prepare", "status": "ok", "time": "2026-12-26T12:39:45Z", "python": "3.12.3", "seed": 20261226, "argv": ["experiments/confirmatory/orient_search.py", "prepare"]}
+{"stage": "search-confirm", "status": "ok", "time": "2026-12-26T12:43:52Z", "python": "3.12.3", "seed": 20261226, "argv": ["experiments/confirmatory/orient_search.py", "confirm"]}
+{"stage": "confirm", "status": "ok", "time": "2026-12-26T13:01:56Z", "python": "3.12.3", "seed": 20261226, "argv": ["experiments/confirmatory/analyze.py", "confirm"]}
+{"stage": "engineering", "status": "ok", "time": "2026-12-26T13:13:24Z", "python": "3.12.3", "seed": 20261226, "argv": ["experiments/confirmatory/engineering.py"]}
