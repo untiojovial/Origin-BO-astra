@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Git pre-commit hook: same quality gate as the Claude Code Stop hook.
+exec "$(git rev-parse --show-toplevel)/scripts/quality_gate.sh"
