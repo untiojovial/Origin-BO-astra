@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/user/Origin-BO-astra/experiments/confirmatory/search.py", line 165, in <module>
+    prepare() if stage == 'prepare' else confirm()
+    ^^^^^^^^^
+  File "/home/user/Origin-BO-astra/experiments/confirmatory/search.py", line 138, in prepare
+    res = run_methods(tab)
+          ^^^^^^^^^^^^^^^^
+  File "/home/user/Origin-BO-astra/experiments/confirmatory/search.py", line 69, in run_methods
+    gp = proto_search.loadmod(AXIS, 'models')
+         ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'search' has no attribute 'loadmod'
+
+real	3m19.346s
+user	3m18.869s
+sys	0m0.136s
+exit 1

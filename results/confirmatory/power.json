@@ -1,0 +1,13 @@
+{
+ "dev_projects": 46,
+ "dev_mean_delta": -0.17709712304446362,
+ "dev_sd_delta": 0.18056154010500106,
+ "margin": 0.25,
+ "alpha": 0.05,
+ "power": 0.8,
+ "required_projects": 106,
+ "confirm_projects_available": 120,
+ "underpowered": false,
+ "dev_mean_ratio_centre_vs_left4": 0.25425873667531257,
+ "formula": "n = 2 (z_0.95 + z_0.90)^2 sd^2 / (delta - |mean|)^2 (PROTOCOL.md section 6)"
+}

@@ -1,0 +1,7 @@
+Protocol frozen in commit e2c7d8351beff1d43aaa9907421ce4d3bd39d1bc (2026-12-26T12:10:45Z).
+Analysis code frozen in the commit that adds this line (before any confirm-split metric was computed).
+Opened before this commit: train split (BPE vocabularies), dev split (route weights and plans, power,
+orientation table and search). Not opened: every metric of the confirm split.
+Deviations recorded so far: docs/deviations.md (three technical entries, all before opening confirm),
+plus the renaming of experiments/confirmatory/search.py to orient_search.py after an import clash
+(the failed run is kept in results/confirmatory/runs.jsonl).

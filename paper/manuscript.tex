@@ -1,0 +1,689 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newlength{\cslentryspacingunit} % times entry-spacing
+\setlength{\cslentryspacingunit}{\parskip}
+\newenvironment{CSLReferences}[2] % #1 hanging-ident, #2 entry spacing
+ {% don't indent paragraphs
+  \setlength{\parindent}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+  \let\oldpar\par
+  \def\par{\hangindent=\cslhangindent\oldpar}
+  \fi
+  % set entry spacing
+  \setlength{\parskip}{#2\cslentryspacingunit}
+ }%
+ {}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{#1\hfill\break}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{#1}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{#1}\break}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={The Price of Forgetting the Cursor},
+  pdfauthor={Eduardo Pérez González},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{The Price of Forgetting the Cursor}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Compression and Token Origin Stability Under Ambiguous Edits}
+\author{Eduardo Pérez González}
+\date{Working paper, 26 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+(draft)
+\end{abstract}
+
+\hypertarget{introduction}{%
+\section{Introduction}\label{introduction}}
+
+An editor turns eight spaces into nine. The final text is the same
+whether the user pressed the space bar at the start of the run, in the
+middle or at the end. A tokenizer that sees only the text must choose
+one segmentation of the nine spaces, and that single choice has to serve
+every history that could have produced it. How much of the previous
+tokenization can it keep?
+
+The question matters wherever token boundaries carry information that
+outlives one call to the tokenizer: maps from tokens to byte offsets,
+annotations attached to token spans, incremental indexes, and caches
+keyed by token positions. In these settings a token is useful only if it
+still denotes the same bytes after an edit. We call this property
+\emph{origin stability} and measure its failure by the number \(D\) of
+old bytes whose token does not survive in place (Deursen, Klint, and Tip
+1993 uses ``origin'' in the same sense for term rewriting).
+
+Runs of a repeated symbol are the hard case. Leading indentation in
+source code is the everyday instance. Inside a run, every insertion
+point yields the same text, so a deterministic, stateless tokenizer
+cannot know which side of the run kept its position. Local anchoring
+methods treat periodic regions as an exception for the same reason
+(Kempa and Kociumaka 2019; Cormode and Muthukrishnan 2007;
+Muthitacharoen, Chen, and Mazières 2001), and for byte-pair encoding the
+deterministic consequence (an unbounded ripple when a self-pair is
+effective) was characterized recently (Nidhögg 2026b). This paper
+quantifies the cost and asks what can be done about it.
+
+\textbf{Contributions.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  An elementary incompatibility lemma: for any two insertion points
+  \(i \le j\) in a run, \(D(i) + D(j)\) is at least the number of
+  grouped bytes between them (Section 3). It holds for every vocabulary
+  and every deterministic stateless segmenter, and extends to runs
+  inside text, to block insertions of \(L\) bytes (only tokens longer
+  than \(L\) conflict) and to any law of the cursor.
+\item
+  A simultaneous frontier between compression and origin stability. At
+  \(c\) tokens per byte with tokens of at most \(b\) bytes, the mean,
+  worst case, quantiles and tails of \(D/n\) are bounded below by
+  explicit functions of \(\alpha = (bc-1)/(b-1)\), and a
+  two-anchored-ends policy attains all of them except at the single
+  point \(t = 0\), which we characterize (Section 4).
+\item
+  The price of information about the cursor. With \(\log_2 M\) bits of
+  side information per transition the frontier scales by \(1/M\); after
+  a reduction this is scalar quantization. We show that the gain
+  survives a session of edits only if the system keeps a non-canonical
+  state, and that with state and the cursor an \(O(b)\) loss per edit is
+  possible, against \(\Theta(n)\) without them (Section 5).
+\item
+  A pre-registered external evaluation on code from 242 public projects,
+  separated by family, with controls at equal token counts and at equal
+  compute, and an incremental index that verifies offsets against full
+  reconstruction (Section 6). Negative results are reported as such.
+\end{enumerate}
+
+All statements are checked by code in the accompanying repository: three
+independent implementations of \(D\), exhaustive enumeration for small
+\(n\), and fixed-seed random tests.
+
+\hypertarget{model}{%
+\section{Model}\label{model}}
+
+Let \(x = a^n\) consist of \(n\) copies of one byte. The insertion
+points (gaps) are \(k = 0, \dots, n\); inserting \(a\) after \(k\) bytes
+always yields \(y = a^{n+1}\). A segmentation is a partition into
+half-open intervals of positive length. A deterministic stateless
+tokenizer fixes a segmentation \(P\) of \(x\) and a segmentation \(Q\)
+of \(y\); \(Q\) cannot depend on \(k\).
+
+The insertion maps old byte \(p\) to \(\mu_k(p) = p\) if \(p < k\) and
+to \(p + 1\) otherwise. An old token \(I \in P\) \emph{survives} when
+\(\mu_k(I) \in Q\), and
+
+\[D(k) = \sum_{I \in P} |I| \cdot [\mu_k(I) \notin Q].\]
+
+Two facts are immediate. (O1) If the gap lies strictly inside \(I\), the
+image is not an interval and \(I\) is lost. (O2) A token entirely before
+the gap must reappear unshifted, one entirely after it shifted by one; a
+token that merely touches the gap is on one side.
+
+\(D\) is not the edit distance between ID sequences. With \(P = (4,4)\)
+and \(Q = (4,1,4)\) the ID sequences differ by one insertion for every
+history, while \(D\) is \(0\) at the central gap and \(4\) everywhere
+else. Stability of ID sequences under prefix changes (Lester et al.
+2024; Nidhögg 2026b) is therefore a different quantity. \(D\) also says
+nothing by itself about model quality, latency or cache reuse.
+
+We write \(s\) for the number of single-byte tokens of \(P\),
+\(m = n - s\) for the number of \emph{grouped} bytes, and \(u(k)\) for
+the number of grouped bytes before gap \(k\). Unless stated otherwise
+the gap \(K\) is uniform on \(\{0, \dots, n\}\).
+
+\hypertarget{two-incompatible-histories}{%
+\section{Two incompatible histories}\label{two-incompatible-histories}}
+
+\textbf{Lemma 1.} For all gaps \(i \le j\),
+\(D(i) + D(j) \ge u(j) - u(i)\).
+
+\emph{Proof.} Let \(p\) be a grouped byte with \(i \le p < j\), in the
+token \(I = [a, b)\) with \(b - a \ge 2\). If either gap lies strictly
+inside \(I\), \(I\) is lost there (O1). Otherwise \(a \ge i\) and
+\(b \le j\), so surviving at \(i\) requires \([a+1, b+1) \in Q\) and
+surviving at \(j\) requires \([a, b) \in Q\). The two intervals overlap
+because \(b - a \ge 2\), and a partition cannot contain both. So \(p\)
+is counted in \(D(i)\) or in \(D(j)\). \(\square\)
+
+Single-byte tokens are exempt: \([p, p+1)\) and \([p+1, p+2)\) do not
+overlap. This is the room a policy has.
+
+\textbf{Corollary 2.} For every integer \(r \ge 0\),
+\(\#\{k : D(k) \le r\} \le \min(n+1,\; s + 2r + 1)\). Consequently, for
+uniform \(K\),
+\[\Pr[D > r] \ge \frac{\max(0, m - 2r)}{n+1}, \qquad \mathbb{E}[D] \ge \frac{\lfloor (m+1)^2/4 \rfloor}{n+1}, \qquad \max_k D(k) \ge \lceil m/2 \rceil.\]
+
+\emph{Proof.} By Lemma 1, gaps with \(D \le r\) have \(u\) values in an
+interval of length \(2r\), hence at most \(2r + 1\) values; the gaps
+sharing one value are separated only by single-byte tokens, which add at
+most \(s\) gaps in total. The mean is the sum of the tail bounds over
+\(r \ge 0\). \(\square\)
+
+For \(n \le 8\) the exhaustive minimum of \(\sum_k D(k)\) over all pairs
+\((P, Q)\) exceeds \((n+1)\) times the mean bound by at most 5 bytes, so
+the bound is tight up to \(O(1/n)\) there.
+
+\textbf{Extensions.} (i) \emph{Runs inside text.} For \(x = L\,a^n R\)
+only the \(n+1\) gaps of the run produce the same edited text; counting
+only run bytes, Lemma 1 holds verbatim, with \(u\) counting run bytes
+whose token has length at least two even if the token leaves the run.
+(ii) \emph{Block insertions.} Inserting \(L\) identical bytes,
+\(D(i) + D(j)\) is at least the number of bytes between \(i\) and \(j\)
+in tokens longer than \(L\), because \(I\) and \(I + L\) overlap exactly
+when \(|I| > L\). A soft tab inserts four spaces at a multiple of four,
+so a segmentation of the indentation into aligned tokens of at most four
+spaces loses nothing under it. (iii) \emph{Any cursor law.} With
+\(F(p) = \Pr[K \le p]\),
+\[\mathbb{E}[D] \ge \sum_{p \text{ grouped}} \min\{F(p),\, 1 - F(p)\},\]
+since a grouped byte whose token is kept unshifted is lost whenever
+\(K \le p\), and one kept shifted is lost whenever \(K > p\). Dropping
+the \(s\) largest weights gives a bound that depends only on \(s\); for
+uniform \(K\) it coincides exactly with Corollary 2 (checked for all
+\(n < 90\)). The weights are largest where the cursor is least
+predictable, which is where single-byte tokens belong; when the cursor
+always writes at the end of the run, all weights vanish and a
+left-greedy segmentation loses nothing.
+
+\hypertarget{the-compression-budget-and-a-policy-that-meets-it}{%
+\section{The compression budget and a policy that meets
+it}\label{the-compression-budget-and-a-policy-that-meets-it}}
+
+Compression enters through the single-byte tokens. If all tokens have at
+most \(b\) bytes and a segmentation of \(n\) bytes uses \(T\) tokens, of
+which \(s\) are single bytes, then \(n \le s + b(T - s)\).
+
+\textbf{Theorem 3.} Let \(\limsup_n T_n / n \le c\) with
+\(1/b \le c \le 1\), and let \(\alpha = (bc - 1)/(b - 1)\). Then
+\(\limsup s_n/n \le \alpha\) and, for uniform \(K\),
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+normalized risk
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+lower bound on the liminf
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(b = 8\), \(c = 1/8\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\mathbb{E}[D]/n\) & \((1-\alpha)^2/4\) & 0.25 \\
+\(\max_k D/n\) & \((1-\alpha)/2\) & 0.50 \\
+quantile \(Q(q)/n\) & \(\max(0, q - \alpha)/2\) & 0.475
+(\(q = 0.95\)) \\
+\(\Pr[D/n > t]\), \(t \ge 0\) & \(\max(0, 1 - \alpha - 2t)\) & 0.60
+(\(t = 0.2\)) \\
+\end{longtable}
+
+\emph{Proof.} \(s \le (bT - n)/(b - 1)\); insert \(m/n \ge 1 - s/n\)
+into Corollary 2. \(\square\)
+
+To attain the frontier it suffices to have tokens \(a\) and \(a^b\). Let
+\(h_n = b \lfloor (1-\alpha) n / (2b) \rfloor\) and segment \(a^n\) into
+\(b\)-blocks on \([0, h_n)\) and on \([n - h_n, n)\) with single bytes
+between them.
+
+\textbf{Theorem 4.} \(h_{n+1} - h_n \in \{0, b\}\) and \(T_n/n \to c\).
+If \(h_{n+1} = h_n = h\), then \(D(k) = b\lceil (h-k)/b \rceil\) for
+\(k \le h\), \(D(k) = 0\) on the literal centre, and symmetrically on
+the right; when \(h\) jumps, \(D\) grows by at most \(2b\). In all cases
+\(|D(k) - d_n(k)| < 4b\), where
+\(d_n(k) = \max\{0, (1-\alpha)n/2 - k, k - (1+\alpha)n/2\}\).
+
+\emph{Proof.} Blocks before the gap keep their anchors; blocks after it
+would need shifted images, which \(Q\) does not contain on the edited
+side; single bytes reappear shifted inside the new centre; the opposite
+blocks reappear shifted. A jump of \(h\) leaves at most \(2b\) old
+single bytes without an image. Rounding to blocks and \(h_n\) versus
+\((1-\alpha)n/2\) each cost less than \(b\). \(\square\)
+
+The limiting profile (Figure 1) has mean \((1-\alpha)^2/4\), maximum
+\((1-\alpha)/2\) and no atom at positive levels, so the construction
+attains every bound of Theorem 3 for \(t > 0\) and \(q > \alpha\).
+Figure 2 shows the mean bound against the compression rate together with
+the construction at \(n = 4096\).
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\textwidth,height=\textheight]{figures/fig_profiles.png}
+\caption{Loss profile of the two-anchored-ends policy (\(b = 8\),
+\(n = 512\); thin, measured) against the limit \(d(t)\) (thick).}
+\end{figure}
+
+\textbf{Proposition 5 (the point \(t = 0\)).} If \(D_n(k) = 0\) for some
+\(k\), every old token survives and the inserted byte is a token of its
+own, so \(T_{n+1} = T_n + 1\). Hence if \(\limsup T_n/n < 1\), then
+\(\Pr[D_n > 0] = 1\) for infinitely many \(n\), for every deterministic
+family. The construction attains \(\liminf \Pr[D_n > 0] = 1 - \alpha\)
+along the lengths where \(h\) does not jump; the limsup is 1. The mass
+\(\alpha\) of the limit profile at zero therefore does not mean that a
+fraction \(\alpha\) of edits are free at every length.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\textwidth,height=\textheight]{figures/fig_frontier.png}
+\caption{Mean-loss frontier against tokens per byte for \(b = 8\) with
+\(M = 1, 2, 4\) options (Section 5), and the two-anchored-ends policy at
+\(n = 4096\) for eight values of \(\alpha\).}
+\end{figure}
+
+\hypertarget{the-price-of-one-bit}{%
+\section{The price of one bit}\label{the-price-of-one-bit}}
+
+Suppose a selector that knows the gap may choose among \(M\) fixed
+segmentations \(Q_1, \dots, Q_M\) of \(y\), and let
+\(D^*(k) = \min_j D_j(k)\).
+
+\textbf{Theorem 6.}
+\(\#\{k : D^*(k) \le r\} \le \min(n+1, s + M(2r+1))\). In the regime of
+Theorem 3 the mean, worst case, quantiles and tails scale to
+\((1-\alpha)^2/(4M)\), \((1-\alpha)/(2M)\), \(\max(0, q-\alpha)/(2M)\)
+and \(\max(0, 1-\alpha-2Mt)\), and these are attained.
+
+\emph{Proof.} Each \(Q_j\) covers at most \(2r+1\) values of \(u\)
+(Corollary 2); the union covers at most \(M(2r+1)\), and single bytes
+add at most \(s\) gaps once. For attainment, use \(b\)-blocks with the
+single bytes in one run and let option \(j\) insert a single-byte token
+at \(u = (2j+1)m/(2M)\). The run of single bytes shares one value of
+\(u\) and must sit at a quantization centre. \(\square\)
+
+After the reduction to the coordinate \(u\), the problem is \(M\)-level
+scalar quantization of a uniform variable under absolute error, whose
+optimum \(1/(4M)\) is classical (Gersho and Gray 1992); the contribution
+is the reduction. One bit halves the bound, and a reader that must
+rebuild the IDs from text needs \(\lceil \log_2 M \rceil\) bits per
+transition (compare advice models, Emek et al. 2011). Our first
+construction for \(s > 0\) left the single-byte run at \(u = m/2\), a
+cell boundary for even \(M\); it missed the bound by a factor of 1.7 and
+the tests caught it.
+
+\textbf{One transition is not a session.} The bound above fixes the old
+segmentation. In a session, the old segmentation of the next edit is
+whatever this edit produced.
+
+\textbf{Proposition 7.} Let \(P_n, P_{n+1}\) be canonical, \(Q\) any
+segmentation of \(y\), and \(R(Q, P_{n+1})\) the bytes of \(Q\)-tokens
+that are not tokens of \(P_{n+1}\). Then
+\(D_{P_n \to Q}(k) + R(Q, P_{n+1}) \ge D_{P_n \to P_{n+1}}(k)\) for
+every \(k\).
+
+So side information helps only if the system keeps the non-canonical
+segmentation; it then becomes stateful, and a reader needs the index of
+every edit to rebuild the IDs. With state and full knowledge of the
+cursor the picture changes completely.
+
+\textbf{Proposition 8.} If the system keeps any segmentation \(P\) of
+\(a^n\) with \(T\) tokens and chooses \(Q\) knowing \(k\), then
+\(\mathbb{E}[D] \ge \sum_{I \in P} |I|(|I|-1)/(n+1) \ge (n^2/T - n)/(n+1)\),
+with equality for the rule that splits the crossed token around a new
+single byte. A B-tree-like rule that keeps token lengths in
+\([\lceil b/2 \rceil, b]\) loses at most one token per edit.
+
+The interior bound is \(O(1/c)\) per edit, independent of \(n\). In
+simulated sessions in which a run doubles from
+\(n_0 \in \{64, 256, 1024\}\) bytes under uniform insertions (Figure 3),
+the B-tree rule loses 6.0 bytes per edit at 0.175 tokens per byte, while
+the best canonical policy loses about \(0.25\,n\). This is the price of
+forgetting the cursor: \(\Theta(n)\) without it, \(\Theta(n/M)\) with
+\(\log_2 M\) bits for one transition, and \(O(b)\) with the cursor and a
+kept state.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\textwidth,height=\textheight]{figures/fig_sessions.png}
+\caption{Mean loss per edit in sessions where a run doubles in length (8
+seeds, \(b = 8\)). Canonical policies pay a constant fraction of the
+run; the stateful B-tree rule pays a constant.}
+\end{figure}
+
+\hypertarget{finite-programs}{%
+\section{Finite programs}\label{finite-programs}}
+
+For a finite set of widths the pilot chose one segmentation per width
+from a menu (left-greedy prefix and mirrored suffix at every cut, for
+caps 1 to 16) by a layered dynamic program,
+\[F_{n+1}(y) = \min_x\, F_n(x) + w_n\big(\mathbb{E}[D(x \to y)] + \lambda |x|\big).\]
+Because the objective is a sum over adjacent widths, the recursion is
+exact within the menu. It is not optimal among all tokenizers. A
+per-transition \emph{oracle} is also exact: for a fixed old segmentation
+and any law of \(K\), the expected number of preserved bytes is additive
+over the tokens of \(Q\), since a new token \([i, j)\) can be the
+unshifted image of \([i, j)\) (valid when \(K \ge j\)) or the shifted
+image of \([i-1, j-1)\) (valid when \(K \le i - 1\)), never both if it
+has two or more bytes. The oracle is a relaxation: the best \(Q\) for
+one transition need not be the \(P\) of the next. Both programs were
+re-implemented independently and checked against exhaustive enumeration.
+
+\hypertarget{related-work}{%
+\section{Related work}\label{related-work}}
+
+\textbf{Formal analyses of BPE.} BPE entered NLP as a subword method
+(Sennrich, Haddow, and Birch 2016) and has been formalized as an ordered
+rewriting system (Berglund and Merwe 2023), as a combinatorial
+optimization problem (Zouhar et al. 2023), and as finite-state machinery
+(Berglund, Martens, and Merwe 2024; Cognetta and Okazaki 2025). The
+closest antecedent of our tail analysis is the study of the left ripple
+of BPE (Nidhögg 2026b), which defines the origin ripple for a prepended
+symbol, proves that it is reset at the first common boundary, and
+characterizes an infinite radius by an effective self-pair under an
+ordering condition. We use those deterministic criteria and do not claim
+them. That work contains no probabilistic analysis of the ripple; our
+Appendix A computes exact tails under random sources and states a rate
+conjecture that remains open. Certified splitting for maximal-munch
+tokenizers (Nidhögg 2026a) shows that \(a^{2n}\) carries no anchor for
+the vocabulary \(\{aa\}\); it gives no bound for insertions.
+
+\textbf{Incremental and streaming tokenization.} Incremental BPE
+maintains the canonical tokenization of every prefix in polylogarithmic
+time per byte (Jiang and Gong 2026), and streaming BPE bounds the output
+delay of a rule set (Mamouras, Li, and Yang 2026). Both concern the cost
+of computing the canonical output, not how much of it survives an edit.
+Incremental parsing in editors has the same flavour (Wagner and Graham
+1998).
+
+\textbf{Local consistency and chunking.} Locally consistent parsing
+(Sahinalp and Vishkin 1996), edit-sensitive parsing (Cormode and
+Muthukrishnan 2007) and string synchronizing sets (Kempa and Kociumaka
+2019; Ellert and Kociumaka 2026) anchor decisions to local content so
+that an edit has local effects. All of them treat periodic regions
+separately; content-defined chunking in deduplication faces the same
+boundary-shift problem in runs of identical bytes (Muthitacharoen, Chen,
+and Mazières 2001). Lemma 1 is an elementary, quantitative form of this
+folklore for segmentations.
+
+\textbf{Information about the edit.} Online algorithms with advice (Emek
+et al. 2011) and document exchange (Haeupler 2019) measure how many bits
+about the input or the edit buy. Our side-information result reduces to
+scalar quantization (Gersho and Gray 1992).
+
+\textbf{Tokenization and models.} Token sequences of compressed text are
+unstable under prefix changes (Lester et al. 2024); stochastic
+segmentation (Provilkov, Emelianenko, and Voita 2020) and tokenization
+bias (Phan et al. 2024) concern model behaviour. Our measure is about
+byte provenance and makes no claim about model quality.
+
+\hypertarget{limitations}{%
+\section{Limitations}\label{limitations}}
+
+The theory concerns insertions into runs of one repeated symbol and
+deterministic segmenters; deletions, substitutions and stochastic
+segmentation are not treated. The asymptotic frontier assumes a fixed
+maximum token length and a uniform or known cursor law. All edits in the
+evaluation are synthetic: we had no editing traces, and the cursor laws
+are modelling choices. The evaluation isolates indentation, so the
+policies change the tokenizer; the IDs of an existing model would
+change, and nothing here licenses changing the tokenizer of a trained
+model. The corpus covers Python and Rust code from public packages; text
+strata are descriptive. The rate conjecture for BPE tails is unproved,
+and no proof assistant was used for Lemma 1.
+
+\hypertarget{appendix-a.-tails-of-the-bpe-ripple}{%
+\section{Appendix A. Tails of the BPE
+ripple}\label{appendix-a.-tails-of-the-bpe-ripple}}
+
+This appendix concerns ordered BPE with one left-to-right pass per rule,
+on bytes, without pretokenization. Prepend one symbol to a random string
+and let \(R\) be the first common boundary in old coordinates (the
+origin ripple of Nidhögg (2026b)). Write \(S(n) = \Pr[R \ge n]\).
+
+\textbf{Two orders, one vocabulary.} For an infinite string of
+independent fair letters \(a, b\) and the prepended letter \(a\), the
+merge lists \(aa, ab, bb\) and \(aa, bb, ab\) produce the same token
+types and differ only in the order of the last two rules. With the first
+order the misalignment of the \(a\)-run passes into the following
+\(b\)-run, and \(S(n) = (n+1)/2^n\); with the second, \(bb\) processes
+the \(b\)-run before \(ab\) can transfer the shift, and
+\(S(n) = 3/2^{n+1}\). With \(w = z/2\) the generating functions are
+\(w(2-w)/(1-w)^2\) and \(3w/[2(1-w)]\): the same radius 2, a double pole
+against a simple one. At 32 bytes the first tail is 22 times the second.
+Both identities hold exactly for \(n \le 128\).
+
+\textbf{Exact tails without sampling.} The tail is computed by a
+weighted automaton that runs the old and the new encoder on the same
+suffix, keeps at most one pending left operand per pass, and absorbs
+when a boundary is shared; a correction accounts for the delay of the
+emitters. For 80 small dictionaries over \(\{a, b\}\) (every ordered
+list of the four bigrams and six nested lists, with a uniform and a
+two-state Markov source), Berlekamp--Massey over the rationals finds the
+minimal linear recurrence of \(S\), verified on all 64 computed terms.
+
+\textbf{The rate.} Call a rule \((t, t)\) \emph{effective} if, just
+before it is applied, the encoding of \(tt\) is \(t\) followed by \(t\),
+and let \(\lambda(t) = [P(t_1, t_2) \cdots P(t_m, t_1)]^{1/m}\) for the
+cycle of letters of \(t\). When the prepended letter is drawn with full
+support, the dominant root of the recurrence equals
+\(\max_t \lambda(t)\) over effective self-pairs in all 80 dictionaries;
+for a fixed letter it matches in 135 of 160 cases, the others having
+inaccessible cycles. We state the general claim as a conjecture:
+
+\begin{quote}
+\textbf{Conjecture.} For one-pass left-to-right BPE on bytes, a strictly
+positive stationary Markov source and a prepended letter with full
+support, \(\lim_n S(n)^{1/n} = \max \lambda(t)\) over effective
+self-pairs, and \(S(n) = 0\) eventually if there is none.
+\end{quote}
+
+\textbf{Polynomial factors.} A repeated dominant root appears in 10
+dictionaries, all with two effective self-pairs at the maximal rate and
+an order that lets the shift pass from one run to the next. Two maximal
+pairs are not sufficient: 34 dictionaries have them with a simple
+dominant root. The nested list \(ab, \bar{A}\bar{A}, bb\) (where
+\(\bar{A}\) is the merged \(ab\)) has two distinct dominant roots
+\(\pm r\), a period-two residue, not a repeated root.
+
+\hypertarget{refs}{}
+\begin{CSLReferences}{1}{0}
+\leavevmode\vadjust pre{\hypertarget{ref-berglund2024dfa}{}}%
+Berglund, Martin, Willeke Martens, and Brink van der Merwe. 2024.
+{``Constructing a {BPE} Tokenization {DFA}.''} arXiv:2405.07671 (v2, May
+2025).
+
+\leavevmode\vadjust pre{\hypertarget{ref-berglund2023formalizing}{}}%
+Berglund, Martin, and Brink van der Merwe. 2023. {``Formalizing {BPE}
+Tokenization.''} In \emph{Proceedings of the 13th International Workshop
+on Non-Classical Models of Automata and Applications (NCMA 2023)},
+388:16--27. EPTCS.
+
+\leavevmode\vadjust pre{\hypertarget{ref-cognetta2025fst}{}}%
+Cognetta, Marco, and Naoaki Okazaki. 2025. {``Tokenization as
+Finite-State Transduction.''} \emph{Computational Linguistics} 51 (4):
+1119--49.
+
+\leavevmode\vadjust pre{\hypertarget{ref-cormode2007moves}{}}%
+Cormode, Graham, and S. Muthukrishnan. 2007. {``The String Edit Distance
+Matching Problem with Moves.''} \emph{ACM Transactions on Algorithms} 3
+(1): 2:1--19.
+
+\leavevmode\vadjust pre{\hypertarget{ref-vandeursen1993origin}{}}%
+Deursen, Arie van, Paul Klint, and Frank Tip. 1993. {``Origin
+Tracking.''} \emph{Journal of Symbolic Computation} 15 (5--6): 523--45.
+
+\leavevmode\vadjust pre{\hypertarget{ref-ellert2026synchronizing}{}}%
+Ellert, Jonas, and Tomasz Kociumaka. 2026. {``Time-Optimal Construction
+of String Synchronizing Sets.''} In \emph{43rd International Symposium
+on Theoretical Aspects of Computer Science (STACS 2026)}, 364:36:1--22.
+LIPIcs. \url{https://doi.org/10.4230/LIPIcs.STACS.2026.36}.
+
+\leavevmode\vadjust pre{\hypertarget{ref-emek2011advice}{}}%
+Emek, Yuval, Pierre Fraigniaud, Amos Korman, and Adi Rosén. 2011.
+{``Online Computation with Advice.''} \emph{Theoretical Computer
+Science} 412 (24): 2642--56.
+\url{https://doi.org/10.1016/j.tcs.2010.08.007}.
+
+\leavevmode\vadjust pre{\hypertarget{ref-gersho1992vq}{}}%
+Gersho, Allen, and Robert M. Gray. 1992. \emph{Vector Quantization and
+Signal Compression}. Boston: Kluwer Academic Publishers.
+
+\leavevmode\vadjust pre{\hypertarget{ref-haeupler2019document}{}}%
+Haeupler, Bernhard. 2019. {``Optimal Document Exchange and New Codes for
+Insertions and Deletions.''} In \emph{60th IEEE Annual Symposium on
+Foundations of Computer Science (FOCS 2019)}, 334--47.
+
+\leavevmode\vadjust pre{\hypertarget{ref-jiang2026incremental}{}}%
+Jiang, Shenghu, and Ruihao Gong. 2026. {``Incremental {BPE}
+Tokenization.''} In \emph{Proceedings of the 43rd International
+Conference on Machine Learning}, 306:52312--42. PMLR.
+
+\leavevmode\vadjust pre{\hypertarget{ref-kempa2019synchronizing}{}}%
+Kempa, Dominik, and Tomasz Kociumaka. 2019. {``String Synchronizing
+Sets: Sublinear-Time {BWT} Construction and Optimal {LCE} Data
+Structure.''} In \emph{Proceedings of the 51st Annual ACM Symposium on
+Theory of Computing (STOC 2019)}.
+\url{https://doi.org/10.1145/3313276.3316368}.
+
+\leavevmode\vadjust pre{\hypertarget{ref-lester2024compressed}{}}%
+Lester, Brian, Jaehoon Lee, Alex Alemi, Jeffrey Pennington, Adam
+Roberts, Jascha Sohl-Dickstein, and Noah Constant. 2024. {``Training
+{LLMs} over Neurally Compressed Text.''} \emph{Transactions on Machine
+Learning Research}.
+
+\leavevmode\vadjust pre{\hypertarget{ref-mamouras2026streaming}{}}%
+Mamouras, Konstantinos, Angela W. Li, and Yudi Yang. 2026. {``An
+Efficient Algorithm for Streaming {BPE} Tokenization.''}
+\emph{Proceedings of the ACM on Programming Languages} 10 (PLDI):
+2085--2108. \url{https://doi.org/10.1145/3808330}.
+
+\leavevmode\vadjust pre{\hypertarget{ref-muthitacharoen2001lbfs}{}}%
+Muthitacharoen, Athicha, Benjie Chen, and David Mazières. 2001. {``A
+Low-Bandwidth Network File System.''} In \emph{Proceedings of the 18th
+ACM Symposium on Operating Systems Principles (SOSP 2001)}, 174--87.
+
+\leavevmode\vadjust pre{\hypertarget{ref-nidhogg2026splitting}{}}%
+Nidhögg, Nicklas. 2026a. {``Certified Splitting: Decidability and Anchor
+Supply for Maximal-Munch Tokenization.''} arXiv:2610.08854 (v2, 1 Nov
+2026).
+
+\leavevmode\vadjust pre{\hypertarget{ref-nidhogg2026ripple}{}}%
+---------. 2026b. {``The Left Ripple of Byte-Pair Encoding: Certified
+Lookbehind for Every Dictionary.''} arXiv:2611.13061 (v1, 9 Nov 2026).
+
+\leavevmode\vadjust pre{\hypertarget{ref-phan2024bias}{}}%
+Phan, Buu, Marton Havasi, Matthew Muckley, and Karen Ullrich. 2024.
+{``Understanding and Mitigating Tokenization Bias in Language Models.''}
+arXiv:2406.16829; ICML 2024 Workshop on Theoretical Foundations of
+Foundation Models.
+
+\leavevmode\vadjust pre{\hypertarget{ref-provilkov2020dropout}{}}%
+Provilkov, Ivan, Dmitrii Emelianenko, and Elena Voita. 2020.
+{``{BPE}-Dropout: Simple and Effective Subword Regularization.''} In
+\emph{Proceedings of the 58th Annual Meeting of the Association for
+Computational Linguistics}, 1882--92.
+\url{https://doi.org/10.18653/v1/2020.acl-main.170}.
+
+\leavevmode\vadjust pre{\hypertarget{ref-sahinalp1996labeling}{}}%
+Sahinalp, S. Cenk, and Uzi Vishkin. 1996. {``Efficient Approximate and
+Dynamic Matching of Patterns Using a Labeling Paradigm.''} In
+\emph{Proceedings of the 37th Annual Symposium on Foundations of
+Computer Science (FOCS 1996)}, 320--28.
+
+\leavevmode\vadjust pre{\hypertarget{ref-sennrich2016bpe}{}}%
+Sennrich, Rico, Barry Haddow, and Alexandra Birch. 2016. {``Neural
+Machine Translation of Rare Words with Subword Units.''} In
+\emph{Proceedings of the 54th Annual Meeting of the Association for
+Computational Linguistics}, 1715--25.
+\url{https://doi.org/10.18653/v1/P16-1162}.
+
+\leavevmode\vadjust pre{\hypertarget{ref-wagner1998incremental}{}}%
+Wagner, Tim A., and Susan L. Graham. 1998. {``Efficient and Flexible
+Incremental Parsing.''} \emph{ACM Transactions on Programming Languages
+and Systems} 20 (2). \url{https://doi.org/10.1145/293677.293678}.
+
+\leavevmode\vadjust pre{\hypertarget{ref-zouhar2023formal}{}}%
+Zouhar, Vilém, Clara Meister, Juan Luis Gastaldi, Li Du, Tim Vieira,
+Mrinmaya Sachan, and Ryan Cotterell. 2023. {``A Formal Perspective on
+Byte-Pair Encoding.''} In \emph{Findings of the Association for
+Computational Linguistics: ACL 2023}, 598--614.
+\url{https://doi.org/10.18653/v1/2023.findings-acl.38}.
+
+\end{CSLReferences}
+
+\end{document}
