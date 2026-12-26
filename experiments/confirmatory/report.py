@@ -16,6 +16,9 @@ OUT = ROOT / 'results' / 'confirmatory'
 FIG = ROOT / 'paper' / 'figures'
 S = ['#257de0', '#f47230', '#00b894']
 TEXT2, GRID = '#666666', '#e6e6e6'
+plt.rcParams.update({'font.size': 9, 'axes.edgecolor': TEXT2, 'xtick.color': TEXT2, 'ytick.color': TEXT2,
+                     'axes.grid': True, 'grid.color': GRID, 'grid.linewidth': 0.6, 'axes.spines.top': False,
+                     'axes.spines.right': False, 'svg.fonttype': 'none', 'font.family': 'DejaVu Sans'})
 
 
 def load():
@@ -145,8 +148,10 @@ def figure(prim, projs):
     ax.errorbar([h['mean']], [2], xerr=[[h['mean'] - h['ci95'][0]], [h['ci95'][1] - h['mean']]], fmt='o', color='#191919', ms=4, capsize=3)
     for x in (-0.25, 0.25):
         ax.axvline(x, color=TEXT2, lw=1, ls='--')
+    ax.text(0.25, 2.25, 'margin ±0.25', ha='right', va='bottom', fontsize=7.5, color=TEXT2)
     ax.axvline(0, color=TEXT2, lw=0.8)
     ax.set_yticks([0, 1, 2], ['Python', 'Rust', 'mean ± 95% CI'])
+    ax.set_ylim(-0.5, 2.6)
     ax.set_xlabel('route8 − centre8 (bytes per edit)')
     ax.grid(axis='y', visible=False)
     ax = axes[1]
@@ -157,6 +162,7 @@ def figure(prim, projs):
     ax.errorbar([s['mean']], [2], xerr=[[s['mean'] - s['ci95'][0]], [s['ci95'][1] - s['mean']]], fmt='o', color='#191919', ms=4, capsize=3)
     ax.axvline(0, color=TEXT2, lw=0.8)
     ax.set_yticks([0, 1, 2], ['', '', ''])
+    ax.set_ylim(-0.5, 2.6)
     ax.set_xlabel('1 − centre4 / left4')
     ax.grid(axis='y', visible=False)
     fig.tight_layout()

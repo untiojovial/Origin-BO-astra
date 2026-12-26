@@ -112,7 +112,27 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-(draft)
+An editor that turns eight spaces into nine produces the same text
+wherever the user pressed the key. A tokenizer that sees only the text
+must choose one segmentation for every history, and we measure the cost
+as the number \(D\) of old bytes whose token does not survive in place.
+We prove that any deterministic stateless segmenter satisfies
+\(D(i) + D(j) \ge u(j) - u(i)\) for any two insertion points, where
+\(u\) counts bytes in multi-byte tokens. From this we derive a
+simultaneous frontier between compression (\(c\) tokens per byte, tokens
+of at most \(b\) bytes) and the mean, quantiles and tails of \(D/n\)
+(for example, a mean of at least \(n/4\) at \(c = 1/b\)), and we give a
+policy with two anchored ends and a literal centre that attains it
+everywhere except at \(t = 0\), which we characterize. \(\log_2 M\) bits
+about the cursor divide the frontier by \(M\) for one edit, but the gain
+survives a session only if the system keeps state; with state and the
+cursor, \(O(b)\) bytes per edit suffice. In a pre-registered study on
+119 Python and Rust projects separated by family, isolating the
+indentation and centring its tokens reduced the loss by 26\% against a
+left-greedy layout with the same tokens and by half against whole-line
+BPE. An optimized dynamic program gained a further 0.17 bytes per edit,
+a systematic difference inside the pre-registered equivalence margin,
+and a Gaussian-process search was dominated by a one-bit sweep.
 \end{abstract}
 
 \hypertarget{introduction}{%
@@ -443,6 +463,215 @@ has two or more bytes. The oracle is a relaxation: the best \(Q\) for
 one transition need not be the \(P\) of the next. Both programs were
 re-implemented independently and checked against exhaustive enumeration.
 
+\hypertarget{from-symmetry-to-code}{%
+\section{From symmetry to code}\label{from-symmetry-to-code}}
+
+\hypertarget{an-exploratory-pilot}{%
+\subsection{An exploratory pilot}\label{an-exploratory-pilot}}
+
+The pilot used nine files of one Python package (AxisForgeBO, commit
+\texttt{80013bc}): five to train a byte-level BPE with 192 merges, two
+for development and two for audit. Every result below was reproduced
+exactly from the pinned sources; the pilot data are treated as observed
+and play no role in the confirmatory test.
+
+\emph{Orientation of repeated merges.} The trained vocabulary has eight
+effective self-pairs, the first four of them runs of spaces. Reversing
+the scanning direction of the merge of two spaces removed the damage of
+prepending a space (mean affected span 9.886 → 0.010 bytes in 202 audit
+lines) and left the token count unchanged, but on the 180 indented lines
+the mean loss of inserting at the \emph{end} of the indentation rose
+from 3.661 to 10.983. The two operations yield the same text; the
+orientation only decides which history is served, as Lemma 1 predicts.
+
+\emph{Isolating the indentation.} With the indentation tokenized
+separately, keeping the left-greedy token multiset but placing it around
+the centre (second half reversed) lowered the mean loss of a uniformly
+placed space from 6.015 to 4.105 bytes (−31.75\%) and the share of edits
+that lose at least 8 bytes from 45.70\% to 13.38\%, at the same 4251
+tokens. The layered program tied with this simple rule at the reference
+cap 4 and gained 0.6\% at cap 8. The audit widths were only 4, 8, 12, 16
+and 20 spaces.
+
+\emph{Bayesian search.} A Gaussian-process search for the best
+orientation of the eight self-pairs did not beat random search at 16
+evaluations. In our replay a one-bit-flip sweep found an optimum at its
+second evaluation for all 64 seeds.
+
+\hypertarget{is-the-simple-centre-an-accident-of-the-menu}{%
+\subsection{Is the simple centre an accident of the
+menu?}\label{is-the-simple-centre-an-accident-of-the-menu}}
+
+We compared the simple centre with the complete policy space: every
+segmentation into runs of \(\{1, 2, 4, 8, 16\}\) spaces with the same
+number of tokens per width. For the pilot widths, which are not
+adjacent, the best consistent policy is the best pair per transition,
+found with the oracle. Under a uniform cursor and cap 4 the simple
+centre \emph{is} that optimum (4.105); under a cursor concentrated on
+the two ends it is within 0.002 bytes. Only with cap 2, where equal
+token counts allow mixtures of 1- and 4-space tokens, does the full
+space gain more (2.300 against 3.007). The ranking depends on the
+cursor: if the user always types at the end of the indentation, the
+left-greedy segmentation loses nothing and the centre loses 3.78 bytes.
+
+With consecutive synthetic widths 1--20 (where consistency across widths
+binds), the pilot menu contained the optimum of the complete space for
+caps 4 and 8, and the route improved on the simple centre by 9--11\%.
+The per-transition oracle was within 1\% of the consistent optimum.
+These exploratory checks motivated the confirmatory prediction below;
+they also show that the advantage of the route depends on which widths
+occur next to each other.
+
+\hypertarget{a-pre-registered-external-study}{%
+\subsection{A pre-registered external
+study}\label{a-pre-registered-external-study}}
+
+\textbf{Protocol.} Before any confirmation data were analysed we froze
+the hypotheses, margins, comparators, corpus rules, edit models and
+analysis code (commits \texttt{e2c7d83} and \texttt{9c166b1};
+deviations, all technical and recorded before the confirmation split was
+opened, are listed in the repository). The corpus is a fixed list of 242
+public projects, 134 Python distributions from PyPI in 68 families and
+108 Rust crates from crates.io in 41 families, each at its latest stable
+release before 26 December 2026. A \emph{family} groups the projects of
+one organization or main author. Families were assigned by a salted
+hash, within each language, to \emph{train} (30\%), \emph{dev} (20\%)
+and \emph{confirm} (50\%): 76, 46 and 120 projects. Duplicate files were
+removed across splits, at most 200 code files were taken per project,
+and vendored, binary and minified files were excluded. Train fitted a
+byte-level BPE with 256 merges (and a 1024-merge reference) on 2.9 MB of
+code; its first three merges are runs of 2, 4 and 8 spaces. Dev fitted
+the route weights and estimated the variance for the power analysis. The
+confirmation split was analysed once. One crate had no space-indented
+lines, which leaves 119 projects (68 Python, 51 Rust) with 1.87 million
+indented lines.
+
+\textbf{Edits and policies.} The primary edit inserts one space at a
+uniformly random gap of the leading indentation (widths 1--32), as in
+the pilot. The indentation is tokenized separately from the rest of the
+line, which is encoded by the BPE. At reference cap \(b\) every isolated
+policy uses the same number of tokens per width as the left-greedy
+segmentation \texttt{left}\(_b\); \texttt{centre}\(_b\) is its token
+multiset with the second half reversed, and \texttt{route}\(_b\) is the
+layered program with dev weights. \texttt{best}\(_b\) is the
+per-transition oracle over every composition into runs of
+\(\{1, 2, 4, 8, 16\}\) spaces with the same token counts. It sees the
+evaluation widths, so it is a bound, not a policy.
+
+\textbf{Primary hypothesis.} The pre-registered question was whether the
+route reduces the mean loss relative to the simple centre at \(b = 8\),
+with an equivalence margin of \(\pm 0.25\) bytes per edit (TOST,
+\(\alpha = 0.05\)). The dev projects required 106 projects for 80\%
+power; 119 were available. The route was better by \(-0.166\) bytes per
+edit (90\% CI \([-0.183, -0.150]\); 95\% CI \([-0.186, -0.147]\);
+bootstrap 95\% \([-0.187, -0.147]\)), in Python (\(-0.174\)) and in Rust
+(\(-0.156\)). The interval lies inside the margin: by the pre-registered
+rule the two policies are equivalent, and the simple centre is the
+constructive result. The difference is nevertheless systematic
+(\(p < 10^{-30}\), one-sided), it equals 2.9\% of the centre's loss
+(5.502 against 5.668 bytes), and the route reaches the per-transition
+oracle \texttt{best}\(_8\) exactly. We report it as a small, real gain
+that does not meet the materiality threshold we set in advance.
+
+\textbf{Key secondary.} At \(b = 4\) the simple centre reduced the mean
+loss of the left-greedy segmentation by 26.2\% (95\% CI 25.3--27.0\%;
+Python 28.1\%, Rust 23.6\%) at the same token counts, against 31.75\% in
+the pilot. At this cap the centre is within 0.2\% of the oracle (3.929
+against 3.921), and the route adds nothing (3.923).
+
+\begin{figure}
+\centering
+\includegraphics[width=0.95\textwidth,height=\textheight]{figures/fig_confirm.png}
+\caption{Confirmation split, one point per project. Left: primary
+outcome with the pre-registered equivalence margin. Right: relative
+reduction of the simple centre against the left-greedy segmentation at
+\(b = 4\).}
+\end{figure}
+
+\textbf{Descriptive results.} Table 1 lists the mean loss of every
+policy under four cursor laws. Three findings stand out.
+
+\emph{The cursor law decides the ranking.} If the user always types at
+the end of the indentation, the left-greedy segmentations lose almost
+nothing (0.01 bytes) while the route optimized for a uniform cursor
+loses 6.62 bytes, the worst value in the table; typing at the start
+reverses the order. A simple centre is the robust choice when the cursor
+is unknown; when it is known, Proposition 6 says where the single-byte
+tokens belong.
+
+\emph{Isolation, compression and vocabulary size trade against each
+other.} Whole-line BPE lost 7.87 bytes per edit at 0.510 tokens per
+byte. Isolating the indentation costs tokens (0.537, 0.520 and 0.517
+tokens per byte at caps 4, 8 and 16; one token per space, 0.678) and,
+with the simple centre at cap 4, halves the loss (3.93). A larger
+vocabulary (1024 merges) compresses more (0.389) and loses more (9.23),
+as Theorem 3 predicts.
+
+\emph{Runs are not scarce in code.} Leading spaces are 18.8\% of the
+code bytes. For one edit placed uniformly over all gaps of a line,
+28.7\% of edits fall in a leading run, and under whole-line BPE they
+produce 64.5\% of the total loss. Isolation with the simple centre
+lowers the mean loss of such edits from 3.59 to 2.28 bytes (−36\%). Odd
+widths are rare (0.57\% of indented lines; 2024 lines make the 9 → 10
+transition) and cost more under every policy.
+
+\begin{longtable}[]{@{}llllll@{}}
+\caption{Table 1. Mean loss per edit (bytes) on the confirmation split,
+averaged over projects, for an insertion of one space in the leading
+indentation under four cursor laws (``edges'': half the mass on the two
+extreme gaps).}\tabularnewline
+\toprule\noalign{}
+policy & uniform & start & end & edges & \(\Pr[D \ge 8]\) \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+policy & uniform & start & end & edges & \(\Pr[D \ge 8]\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+left\(_4\) & 5.363 & 8.133 & 0.008 & 4.717 & 0.323 \\
+centre\(_4\) & 3.929 & 5.256 & 2.894 & 4.002 & 0.104 \\
+route\(_4\) & 3.923 & 2.895 & 5.247 & 3.997 & 0.103 \\
+best\(_4\) (bound) & 3.921 & 0.008 & 0.008 & 3.976 & --- \\
+left\(_8\) & 6.341 & 8.133 & 0.012 & 5.207 & 0.488 \\
+centre\(_8\) & 5.668 & 6.826 & 1.616 & 4.945 & 0.494 \\
+route\(_8\) & 5.502 & 1.521 & 6.624 & 4.787 & 0.488 \\
+best\(_8\) (bound) & 5.502 & 0.011 & 0.011 & 4.787 & --- \\
+one token per space & 0 & 0 & 0 & 0 & 0 \\
+whole-line BPE, 256 merges & 7.869 & 8.705 & 1.376 & 6.455 & 0.622 \\
+whole-line BPE, 1024 merges & 9.234 & 9.657 & 4.878 & 8.251 & 0.670 \\
+\end{longtable}
+
+\emph{Soft tabs.} Inserting four spaces at a multiple of four, every
+isolated policy with tokens of at most four spaces lost nothing, as
+Lemma 1′ predicts, while caps of 8 lost 5.4--5.8 bytes and whole-line
+BPE 8.7.
+
+\textbf{Equal compute.} We rebuilt the orientation search of the pilot
+on the new vocabulary: eight effective self-pairs, 256 plans scored on
+20 000 dev lines with the pilot loss. With 16 evaluations and 64 seeds,
+the AxisForgeBO Gaussian process left a mean gap of 0.00195 to the dev
+optimum, random search 0.00045, and the one-bit-flip sweep reached an
+optimum at its third evaluation for every seed. Scored once on 20 000
+confirmation lines, the plans chosen by the sweep had zero regret,
+random search 0.00056 and the Gaussian process 0.00138. The Gaussian
+process does not earn its place here: a trivial heuristic dominates it
+at equal evaluations and lower cost.
+
+\textbf{Engineering.} An incremental index keeps tokens with absolute
+offsets, re-tokenizes only the edited line and stores line starts in a
+Fenwick tree (Fenwick 1994). Over 20 confirmation files and 24 000
+random edits (half in leading runs), its IDs and offsets matched a full
+reconstruction after every edit, for both tokenizers and both offset
+strategies. Median time per edit was 70 µs with deferred offsets (99th
+percentile 124 µs), 216 µs when every later offset is rewritten (1.1
+ms), and 6.7 ms for a full re-tokenization (45 ms); peak extra memory 42
+kB, 70 kB and 1.1 MB. Isolation did not slow the index (44 µs median).
+Lost tokens always formed a single contiguous fragment, so support for
+sparse updates brought no benefit for these policies. Building the route
+table takes 0.02 s once; applying it is a table lookup.
+
 \hypertarget{related-work}{%
 \section{Related work}\label{related-work}}
 
@@ -506,6 +735,33 @@ model. The corpus covers Python and Rust code from public packages; text
 strata are descriptive. The rate conjecture for BPE tails is unproved,
 and no proof assistant was used for Lemma 1.
 
+\hypertarget{conclusion}{%
+\section{Conclusion}\label{conclusion}}
+
+Forgetting the cursor has a price that grows with the length of the run:
+any deterministic stateless segmentation of \(n\) repeated bytes loses
+on average at least about \((1-\alpha)^2 n/4\) bytes per insertion,
+where \(\alpha\) is the share of single-byte tokens that the compression
+budget allows, and a policy with two anchored ends and a literal centre
+meets this bound. A few bits about the cursor divide the price for one
+edit but do not survive a session unless the system keeps state, and
+with state the price drops to \(O(b)\). In real code, the simplest
+policy that follows from the theory, isolating the indentation and
+centring its tokens, cut the loss by a quarter relative to a left-greedy
+layout with the same tokens and halved it relative to whole-line BPE, at
+a cost of 5\% more tokens; a dynamic program added 3\%, inside the
+margin we had fixed in advance; and the Bayesian search was beaten by a
+one-bit sweep. Where the cursor is known, it should be used.
+
+\hypertarget{disclosure}{%
+\section{Disclosure}\label{disclosure}}
+
+The analysis code, experiments and this draft were prepared with an AI
+coding assistant (Claude Code) working in the author's repository; every
+number is produced by scripts in that repository, and the statements
+labelled as theorems have complete proofs there. Authorship, venue and
+licence decisions remain with the author.
+
 \hypertarget{appendix-a.-tails-of-the-bpe-ripple}{%
 \section{Appendix A. Tails of the BPE
 ripple}\label{appendix-a.-tails-of-the-bpe-ripple}}
@@ -560,6 +816,69 @@ dominant root. The nested list \(ab, \bar{A}\bar{A}, bb\) (where
 \(\bar{A}\) is the merged \(ab\)) has two distinct dominant roots
 \(\pm r\), a period-two residue, not a repeated root.
 
+\hypertarget{appendix-b.-reproduction}{%
+\section{Appendix B. Reproduction}\label{appendix-b.-reproduction}}
+
+Everything runs from the repository root with the Python standard
+library, except where NumPy and SciPy are noted (Python 3.12.3, NumPy
+2.3.5, SciPy 1.17.0, one BLAS thread).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Step
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Command
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Time
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Prototype checks & \texttt{python\ -B\ src/verify.py} & 5 s \\
+Pilot replay (needs AXISFORGE3D at \texttt{80013bc}) &
+\texttt{python\ -B\ src/verify.py\ \textless{}path\textgreater{}/axisforge\_bo}
+& 19 s \\
+Unit and property tests &
+\texttt{python\ -B\ -m\ unittest\ discover\ -s\ tests\ -t\ .} & 2 min \\
+Quality gate (hashes, verify, fast tests, JSON) &
+\texttt{scripts/quality\_gate.sh} & 10 s \\
+Adversarial policy comparison &
+\texttt{python\ -B\ experiments/adversarial/run.py} & 20 s \\
+Exact BPE tails & \texttt{python\ -B\ experiments/tails/run.py\ 64} & 1
+s \\
+Sessions & \texttt{python\ -B\ experiments/sessions/run.py} & 5 s \\
+Corpus download (network) &
+\texttt{python\ -B\ experiments/confirmatory/fetch.py} & 10 min \\
+Preparation (train, dev) &
+\texttt{python\ -B\ experiments/confirmatory/analyze.py\ prepare} & 9
+min \\
+Orientation search &
+\texttt{python\ -B\ experiments/confirmatory/orient\_search.py\ prepare},
+then \texttt{confirm} & 2 × 4 min \\
+Confirmation (once) &
+\texttt{python\ -B\ experiments/confirmatory/analyze.py\ confirm} & see
+log \\
+Engineering &
+\texttt{python\ -B\ experiments/confirmatory/engineering.py} & see
+log \\
+Report and figures &
+\texttt{python\ -B\ experiments/confirmatory/report.py};
+\texttt{python\ -B\ paper/figures/make\_figures.py} & 10 s \\
+Manuscript & \texttt{paper/build.sh} (pandoc 3.1, Chromium) & 10 s \\
+\end{longtable}
+
+The protocol was frozen in commit \texttt{e2c7d83} and the analysis code
+in commit \texttt{9c166b1}, before any metric of the confirmation split
+was computed. Deviations are listed in \texttt{docs/deviations.md};
+failed runs and exit codes in \texttt{results/confirmatory/runs.jsonl}.
+The corpus manifest records the version, upload time, archive SHA-256
+and licence of each project; the archives are not redistributed.
+
 \hypertarget{refs}{}
 \begin{CSLReferences}{1}{0}
 \leavevmode\vadjust pre{\hypertarget{ref-berglund2024dfa}{}}%
@@ -598,6 +917,10 @@ Emek, Yuval, Pierre Fraigniaud, Amos Korman, and Adi Rosén. 2011.
 {``Online Computation with Advice.''} \emph{Theoretical Computer
 Science} 412 (24): 2642--56.
 \url{https://doi.org/10.1016/j.tcs.2010.08.007}.
+
+\leavevmode\vadjust pre{\hypertarget{ref-fenwick1994cumulative}{}}%
+Fenwick, Peter M. 1994. {``A New Data Structure for Cumulative Frequency
+Tables.''} \emph{Software: Practice and Experience} 24 (3): 327--36.
 
 \leavevmode\vadjust pre{\hypertarget{ref-gersho1992vq}{}}%
 Gersho, Allen, and Robert M. Gray. 1992. \emph{Vector Quantization and

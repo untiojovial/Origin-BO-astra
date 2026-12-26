@@ -60,6 +60,22 @@ Estados: **Teorema** (demostración completa en `theory/proofs.md`), **Verificad
 |---|---|---|---|
 | C33 | Novedad de C1–C18 | No establecida | Ver `docs/bibliography.md`. No hallamos enunciados previos de la frontera cuantitativa, pero el fenómeno (las regiones periódicas no admiten anclaje local) es conocido. No se afirma prioridad. |
 
-## Ensayo confirmatorio
+## Ensayo confirmatorio (protocolo congelado en `e2c7d83`, código en `9c166b1`, ejecución única)
 
-Las afirmaciones C34 y siguientes se añaden al cerrar la fase 5 (`experiments/confirmatory/`).
+Corpus: 242 proyectos (134 Python, 108 Rust) en 109 familias; confirmación con 120 proyectos de 56 familias, 119 con sangría por espacios y 1,87 M líneas con sangría. Edición primaria: un espacio en un hueco uniforme de la sangría inicial (anchuras 1–32). Cifras en `results/confirmatory/summary.md`.
+
+| ID | Afirmación | Hipótesis | Fuente | Estado | Prueba o contraejemplo | Alcance |
+|---|---|---|---|---|---|---|
+| C34 | H1: la ruta no reduce materialmente la pérdida frente al centro simple a igual número de tokens (b = 8) | Margen ±0,25 bytes, TOST | Pág. 18; protocolo §1 | Medido (confirmatorio): **equivalencia** | −0,166 bytes por edición, IC 90 % [−0,183; −0,150]; 106 proyectos necesarios, 119 disponibles. Decisión pre-registrada: el centro simple es el resultado constructivo | Python y Rust, cursor uniforme |
+| C35 | La diferencia de H1 no es nula | — | — | Medido | p < 10⁻³⁰ (unilateral); 2,9 % de la pérdida del centro (5,502 frente a 5,668); la ruta alcanza el oráculo por transición best8. Por debajo del umbral material fijado | Idem |
+| C36 | S1: el centro simple reduce la pérdida frente al barrido izquierdo (b = 4) | Igual número de tokens | Págs. 11 y 18 | Medido (confirmatorio): **sí** | −26,2 % (IC 95 % 25,3–27,0); Python 28,1 %, Rust 23,6 %. El piloto daba 31,75 % | Idem |
+| C37 | Con b = 4 el centro es casi óptimo entre todas las segmentaciones con igual número de tokens | — | Nuevo | Medido | 3,929 frente a 3,921 del oráculo | Idem |
+| C38 | La ley del cursor invierte la clasificación | — | Pág. 10 | Medido (descriptivo) | Al final de la sangría: barrido izquierdo 0,01, ruta8 6,62; al inicio: ruta8 1,52, barrido izquierdo 8,13 | Leyes sintéticas |
+| C39 | Aislar la sangría cuesta tokens y reduce D; un vocabulario mayor comprime más y pierde más | — | Pág. 17 D | Medido (descriptivo) | BPE de línea completa: 7,87 bytes a 0,510 tokens/byte; aislada + centro4: 3,93 a 0,537; BPE de 1024 fusiones: 9,23 a 0,389 | Idem |
+| C40 | Las rachas no son escasas en código | — | Pág. 18 | Medido (descriptivo) | 18,8 % de los bytes; 28,7 % de las ediciones situadas uniformemente; 64,5 % de la pérdida con BPE de línea completa | Python y Rust |
+| C41 | Tabulación blanda alineada sin pérdida con tokens ≤ 4 espacios | Lema 1′ | Nuevo | Teorema + Medido | 0 bytes para left4, centre4, route4 y un token por espacio; 5,4–5,8 con b = 8; 8,7 con BPE de línea completa | Anchuras múltiplo de 4 hasta 28 |
+| C42 | A igual número de evaluaciones el GP no supera a una heurística simple | 16 evaluaciones, 64 semillas | Pág. 12 | **Negativo** (confirmado) | Arrepentimiento en confirmación: barrido de un bit 0, azar 0,00056, GP 0,00138; el barrido encuentra el óptimo de dev en 3 evaluaciones | Orientación de 8 autopares |
+| C43 | El índice incremental reproduce IDs y offsets de la reconstrucción completa | — | Pág. 17 A | Verificado | 24 000 ediciones, 0 discrepancias | 20 archivos de confirmación |
+| C44 | Coste de ingeniería | Python 3.12, misma implementación | Pág. 17 E | Medido | Mediana por edición: 70 µs (Fenwick), 216 µs (reescritura), 6,7 ms (completo); p99 124 µs / 1,1 ms / 45 ms; el aislamiento no ralentiza (44 µs) | Idem |
+| C45 | Las actualizaciones dispersas no aportan con estas políticas | — | Pág. 17 | Medido | Los tokens perdidos forman siempre un único fragmento contiguo; ventana = D | Idem |
+| C46 | Extensión a modelos de lenguaje | — | Pág. 18 | No realizada | Requiere entrenar modelos desde cero; fuera del alcance del entorno | — |

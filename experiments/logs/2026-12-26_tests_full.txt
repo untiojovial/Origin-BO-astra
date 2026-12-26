@@ -1,0 +1,65 @@
+test_random (tests.test_bpe.Encoder.test_random) ... ok
+test_spell (tests.test_bpe.Encoder.test_spell) ... ok
+test_pilot_rules (tests.test_bpe.Trainer.test_pilot_rules) ... skipped 'set AXISFORGE_BO to the pinned axisforge_bo folder'
+test_random_corpora (tests.test_bpe.Trainer.test_random_corpora) ... ok
+test_exact_cost_when_h_is_constant (tests.test_construction.EdgePlan.test_exact_cost_when_h_is_constant)
+If h(n+1) = h(n): D(k) = b*ceil((h-k)/b) left, 0 centre, symmetric right. ... ok
+test_limits (tests.test_construction.EdgePlan.test_limits) ... ok
+test_matches_prototype_on_dyadic_alpha (tests.test_construction.EdgePlan.test_matches_prototype_on_dyadic_alpha) ... ok
+test_profile_within_4b (tests.test_construction.EdgePlan.test_profile_within_4b) ... ok
+test_t0_exception_general (tests.test_construction.EdgePlan.test_t0_exception_general)
+D(k) = 0 for some k forces T(n+1) = T(n) + 1; with rate < 1 that fails infinitely often. ... ok
+test_general_s (tests.test_construction.Quantizer.test_general_s)
+With s single bytes the M-option frontier is (1 - a)^2 / (4M): attained up to O(b/n). ... ok
+test_page7_table (tests.test_construction.Quantizer.test_page7_table) ... ok
+test_against_slow_reference (tests.test_fastbpe.EditLoss.test_against_slow_reference) ... ok
+test_encode_batch_matches_prototype (tests.test_fastbpe.FastBPE.test_encode_batch_matches_prototype) ... ok
+test_train_matches_prototype (tests.test_fastbpe.FastBPE.test_train_matches_prototype) ... ok
+test_all_modes_match_full_rebuild (tests.test_index.Index.test_all_modes_match_full_rebuild) ... ok
+test_fenwick (tests.test_index.Index.test_fenwick) ... ok
+test_aligned_soft_tab_is_free (tests.test_lemma.BlockInsertion.test_aligned_soft_tab_is_free)
+4-space tokens and 4-space insertions at multiples of 4 lose nothing. ... ok
+test_generalised_lemma (tests.test_lemma.BlockInsertion.test_generalised_lemma) ... ok
+test_advice_counts (tests.test_lemma.Lemma.test_advice_counts)
+With M options, #{k : D*(k) <= r} <= s + M(2r + 1) (page 7). ... ok
+test_closed_form (tests.test_lemma.Lemma.test_closed_form) ... ok
+test_exhaustive (tests.test_lemma.Lemma.test_exhaustive) ... ok
+test_random_large (tests.test_lemma.Lemma.test_random_large) ... ok
+test_run_inside_text (tests.test_lemma.Lemma.test_run_inside_text)
+Lemma restricted to the bytes of a run inside fixed text. ... ok
+test_bound_is_attained_for_small_n (tests.test_lemma.Tightness.test_bound_is_attained_for_small_n)
+Observed, not proved: for n <= 8 the exhaustive minimum of sum_k D(k) exceeds ... ok
+test_brute_force (tests.test_oracle.Oracle.test_brute_force) ... ok
+test_uniform_weighted_equals_page4_for_every_s (tests.test_oracle.Oracle.test_uniform_weighted_equals_page4_for_every_s)
+Page 8 bound (drop the s largest weights) equals the page 4 mean bound. ... ok
+test_uniform_weighted_matches_page4 (tests.test_oracle.Oracle.test_uniform_weighted_matches_page4)
+With K uniform and s = 0 the weighted bound equals floor((n+1)^2/4)/(n+1). ... ok
+test_weighted_bound_below_oracle (tests.test_oracle.Oracle.test_weighted_bound_below_oracle) ... ok
+test_float_edge_plan_differs_for_non_dyadic_alpha (tests.test_oracle.Rounding.test_float_edge_plan_differs_for_non_dyadic_alpha)
+geometry.edge_plan uses floats: alpha = 0.3, b = 2, n = 360 floors one block lower. ... ok
+test_breakdown_sums_to_loss (tests.test_provenance.ThreeImplementations.test_breakdown_sums_to_loss) ... ok
+test_id_distance_is_not_D (tests.test_provenance.ThreeImplementations.test_id_distance_is_not_D) ... ok
+test_page3_table (tests.test_provenance.ThreeImplementations.test_page3_table) ... ok
+test_random_agreement (tests.test_provenance.ThreeImplementations.test_random_agreement) ... ok
+test_text_loss_checks_spelling (tests.test_provenance.ThreeImplementations.test_text_loss_checks_spelling) ... ok
+test_touching_and_interior (tests.test_provenance.ThreeImplementations.test_touching_and_interior) ... ok
+test_archived_bridge_metrics (tests.test_route.Policies.test_archived_bridge_metrics) ... ok
+test_center_same_multiset (tests.test_route.Policies.test_center_same_multiset) ... ok
+test_left_and_menu (tests.test_route.Policies.test_left_and_menu) ... ok
+test_against_bridge_path (tests.test_route.Route.test_against_bridge_path) ... ok
+test_against_exhaustive (tests.test_route.Route.test_against_exhaustive) ... ok
+test_btree_invariants (tests.test_session.Session.test_btree_invariants) ... ok
+test_interior_bound_any_policy (tests.test_session.Session.test_interior_bound_any_policy) ... ok
+test_recanonicalisation_is_subadditive (tests.test_session.Session.test_recanonicalisation_is_subadditive)
+Advice then return to canonical form costs at least the canonical D. ... ok
+test_unit_insert_has_only_interior_loss (tests.test_session.Session.test_unit_insert_has_only_interior_loss) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 150.154s
+
+OK (skipped=1)
+
+real	2m30.294s
+user	2m30.007s
+sys	0m0.041s
+exit 0

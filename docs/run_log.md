@@ -38,3 +38,30 @@ Observaciones de la repetición que no aparecen en el PDF:
 - el hook `Stop` de Claude Code (`.claude/settings.json` → `.claude/hooks/stop_quality_gate.sh`), que bloquea una vez el final de turno si algo falla;
 - el hook `PreToolUse` (`.claude/hooks/protect_reference.py`), que rechaza ediciones con herramientas de archivo sobre el prototipo protegido;
 - el hook `pre-commit` de git en `.githooks/` (se activa con `scripts/install_git_hooks.sh`).
+
+## 2026-12-26 · Fases 2–4: teoría, referencia independiente y análisis exploratorio
+
+| # | Comando | Python | Salida | Registro / resultado |
+|---|---|---|---|---|
+| 4 | `python3 -B -m unittest discover -s tests -t .` | 3.13 | 0 | Batería completa (~100 s); versión rápida en la puerta de calidad |
+| 5 | `python3 -B experiments/adversarial/run.py` | 3.13 | 0 | `experiments/logs/2026-12-26_adversarial_full.txt`, `results/new/adversarial/` |
+| 6 | `/home/user/.venv-origin/bin/python -B experiments/tails/run.py 64` | 3.12 + numpy | 0 | `experiments/logs/2026-12-26_tails_recurrences.txt`, `results/new/tails/` |
+| 7 | `python3 -B experiments/sessions/run.py` | 3.13 | 0 | `results/new/sessions/` |
+| 8 | `python3 -B experiments/theory/tightness.py` | 3.13 | 0 | `results/new/theory/tightness.json` |
+
+## 2026-12-26 · Fase 5: ensayo confirmatorio
+
+Protocolo congelado en `e2c7d83` (12:10 UTC); código de análisis congelado en `9c166b1` (12:40 UTC), antes de calcular ninguna métrica de la división de confirmación.
+
+| # | Comando | Salida | Registro |
+|---|---|---|---|
+| 9 | `/home/user/.venv-origin/bin/python -B experiments/confirmatory/fetch.py` (primer intento detenido por lentitud en la extracción; corregido y repetido) | 0 | `experiments/logs/2026-12-26_fetch.txt` |
+| 10 | `… analyze.py prepare` | 0 | `experiments/logs/2026-12-26_prepare.txt` (8 min 48 s) |
+| 11 | `… search.py prepare` (fallo de importación por choque de nombres) | 1 | `experiments/logs/2026-12-26_search_prepare_failed_import.txt` |
+| 12 | `… orient_search.py prepare` | 0 | `experiments/logs/2026-12-26_search_prepare.txt` |
+| 13 | `… analyze.py confirm` (ejecución única) | 0 | `experiments/logs/2026-12-26_confirm.txt` (21 min 40 s) |
+| 14 | `… orient_search.py confirm` | 0 | `experiments/logs/2026-12-26_search_confirm.txt` |
+| 15 | `… engineering.py` (CPU sin otras cargas) | 0 | `experiments/logs/2026-12-26_engineering.txt` (9 min) |
+| 16 | `… report.py`; `paper/figures/make_figures.py`; `paper/build.sh` | 0 | `results/confirmatory/summary.md`, `paper/manuscript.pdf` |
+
+Todas las etapas, incluidas las fallidas, constan en `results/confirmatory/runs.jsonl`. Con `…` se abrevia `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /home/user/.venv-origin/bin/python -B experiments/confirmatory/`. El corpus se guarda en `/home/user/origin-cache` (fuera del repositorio; 416 MB).
