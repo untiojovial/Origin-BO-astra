@@ -1,0 +1,68 @@
+{
+  "selection": {
+    "J": "RLLLLLLL",
+    "compression": "LLLLLLLL"
+  },
+  "audit": {
+    "LLLLLLLL": {
+      "lines": 202,
+      "total_bytes": 9553,
+      "tokens": 4611,
+      "rate": 0.4826755992881817,
+      "p8": 0.4084158415841584,
+      "mean": 5.106435643564357,
+      "pre_mean": 9.886138613861386,
+      "post_mean": 0.32673267326732675,
+      "pre8": 165,
+      "post8": 0,
+      "maxpre": 30,
+      "maxpost": 2,
+      "loss": 0.6154231240406569
+    },
+    "RLLLLLLL": {
+      "lines": 202,
+      "total_bytes": 9553,
+      "tokens": 4611,
+      "rate": 0.4826755992881817,
+      "p8": 0,
+      "mean": 0.16831683168316833,
+      "pre_mean": 0.009900990099009901,
+      "post_mean": 0.32673267326732675,
+      "pre8": 0,
+      "post8": 0,
+      "maxpre": 2,
+      "maxpost": 2,
+      "loss": 0.4843587676050134
+    },
+    "RRRRLLLL": {
+      "lines": 202,
+      "total_bytes": 9553,
+      "tokens": 4689,
+      "rate": 0.4908405736417879,
+      "p8": 0,
+      "mean": 0.16831683168316833,
+      "pre_mean": 0.009900990099009901,
+      "post_mean": 0.32673267326732675,
+      "pre8": 0,
+      "post8": 0,
+      "maxpre": 2,
+      "maxpost": 2,
+      "loss": 0.4925237419586196
+    },
+    "RRRRRRRR": {
+      "lines": 202,
+      "total_bytes": 9553,
+      "tokens": 4689,
+      "rate": 0.4908405736417879,
+      "p8": 0,
+      "mean": 0.22277227722772278,
+      "pre_mean": 0.009900990099009901,
+      "post_mean": 0.43564356435643564,
+      "pre8": 0,
+      "post8": 0,
+      "maxpre": 2,
+      "maxpost": 3,
+      "loss": 0.49306829641406513
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "project": "https://github.com/untiojovial/AXISFORGE3D",
+  "commit": "80013bcb260dbbb6e6b620f115a441e8cc020015",
+  "path": "axisforge_bo",
+  "blobs": {
+    "models": "c34d9e4455b5efc1af9770d4dd4b5e89c822413c",
+    "acquisitions": "2ae9b057a1f3d260700c25db4f5ca106d1085c52",
+    "optimizer": "b9568841ca342bb5b56a1f7f180a0d3dd86da26e",
+    "evaluation": "a9c8b6a0e21616040fc1f731466d6ea46acf5868",
+    "space": "4743cb7f17ccfc28c24e7fe676a7501d6757f272",
+    "context": "64f914bc267aaa1be702e661e8bf56c16dcefc48",
+    "archive": "a8941753f79cfdac8ef2f15ad3955e0ed0faea7a",
+    "heteroscedastic": "addfafacd537ae39e42c54dc63e5bed4688be94c",
+    "deep_gp": "1fa0fa42be716c12173c5e645cd5a3a72e003f2a"
+  }
+}
