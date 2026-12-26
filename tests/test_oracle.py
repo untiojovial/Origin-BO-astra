@@ -55,5 +55,24 @@ class Oracle(unittest.TestCase):
             self.assertEqual(fr.weighted_bound_s(n, 0, cdf), F((n + 1) ** 2 // 4, n + 1))
 
 
+    def test_uniform_weighted_equals_page4_for_every_s(self):
+        """Page 8 bound (drop the s largest weights) equals the page 4 mean bound."""
+        for n in range(1, 40 if FAST else 90):
+            cdf = [F(i + 1, n + 1) for i in range(n + 1)]
+            for s in range(n + 1):
+                self.assertEqual(fr.weighted_bound_s(n, s, cdf), fr.mean_bound(n, s))
+
+
+class Rounding(unittest.TestCase):
+    def test_float_edge_plan_differs_for_non_dyadic_alpha(self):
+        """geometry.edge_plan uses floats: alpha = 0.3, b = 2, n = 360 floors one block lower."""
+        import geometry
+        self.assertNotEqual(geometry.edge_plan(360, 2, 0.3), fr.edge_plan(360, 2, F(3, 10)))
+        self.assertEqual(fr.edge_plan(360, 2, F(3, 10)).count(2), 2 * 63)
+        for a in (0, 0.125, 0.25, 0.5, 0.75, 1):          # the pilot uses dyadic alphas only
+            for n in range(1, 600):
+                self.assertEqual(geometry.edge_plan(n, 8, a), fr.edge_plan(n, 8, F(a)))
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,718 @@
+[
+ {
+  "n": 1,
+  "s": 1,
+  "min_sum_D": 0,
+  "bound_sum": "0",
+  "slack_bytes": "0",
+  "argmin_old": [
+   1
+  ],
+  "argmin_new": [
+   1,
+   1
+  ]
+ },
+ {
+  "n": 2,
+  "s": 0,
+  "min_sum_D": 4,
+  "bound_sum": "2",
+  "slack_bytes": "2",
+  "argmin_old": [
+   2
+  ],
+  "argmin_new": [
+   1,
+   2
+  ]
+ },
+ {
+  "n": 2,
+  "s": 2,
+  "min_sum_D": 0,
+  "bound_sum": "0",
+  "slack_bytes": "0",
+  "argmin_old": [
+   1,
+   1
+  ],
+  "argmin_new": [
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "n": 3,
+  "s": 0,
+  "min_sum_D": 9,
+  "bound_sum": "4",
+  "slack_bytes": "5",
+  "argmin_old": [
+   3
+  ],
+  "argmin_new": [
+   1,
+   3
+  ]
+ },
+ {
+  "n": 3,
+  "s": 1,
+  "min_sum_D": 4,
+  "bound_sum": "2",
+  "slack_bytes": "2",
+  "argmin_old": [
+   1,
+   2
+  ],
+  "argmin_new": [
+   1,
+   1,
+   2
+  ]
+ },
+ {
+  "n": 3,
+  "s": 3,
+  "min_sum_D": 0,
+  "bound_sum": "0",
+  "slack_bytes": "0",
+  "argmin_old": [
+   1,
+   1,
+   1
+  ],
+  "argmin_new": [
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "n": 4,
+  "s": 0,
+  "min_sum_D": 8,
+  "bound_sum": "6",
+  "slack_bytes": "2",
+  "argmin_old": [
+   2,
+   2
+  ],
+  "argmin_new": [
+   2,
+   1,
+   2
+  ]
+ },
+ {
+  "n": 4,
+  "s": 1,
+  "min_sum_D": 9,
+  "bound_sum": "4",
+  "slack_bytes": "5",
+  "argmin_old": [
+   1,
+   3
+  ],
+  "argmin_new": [
+   1,
+   1,
+   3
+  ]
+ },
+ {
+  "n": 4,
+  "s": 2,
+  "min_sum_D": 4,
+  "bound_sum": "2",
+  "slack_bytes": "2",
+  "argmin_old": [
+   1,
+   1,
+   2
+  ],
+  "argmin_new": [
+   1,
+   1,
+   1,
+   2
+  ]
+ },
+ {
+  "n": 4,
+  "s": 4,
+  "min_sum_D": 0,
+  "bound_sum": "0",
+  "slack_bytes": "0",
+  "argmin_old": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "argmin_new": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "n": 5,
+  "s": 0,
+  "min_sum_D": 13,
+  "bound_sum": "9",
+  "slack_bytes": "4",
+  "argmin_old": [
+   2,
+   3
+  ],
+  "argmin_new": [
+   2,
+   1,
+   3
+  ]
+ },
+ {
+  "n": 5,
+  "s": 1,
+  "min_sum_D": 8,
+  "bound_sum": "6",
+  "slack_bytes": "2",
+  "argmin_old": [
+   2,
+   1,
+   2
+  ],
+  "argmin_new": [
+   2,
+   1,
+   1,
+   2
+  ]
+ },
+ {
+  "n": 5,
+  "s": 2,
+  "min_sum_D": 9,
+  "bound_sum": "4",
+  "slack_bytes": "5",
+  "argmin_old": [
+   1,
+   1,
+   3
+  ],
+  "argmin_new": [
+   1,
+   1,
+   1,
+   3
+  ]
+ },
+ {
+  "n": 5,
+  "s": 3,
+  "min_sum_D": 4,
+  "bound_sum": "2",
+  "slack_bytes": "2",
+  "argmin_old": [
+   1,
+   1,
+   1,
+   2
+  ],
+  "argmin_new": [
+   1,
+   1,
+   1,
+   1,
+   2
+  ]
+ },
+ {
+  "n": 5,
+  "s": 5,
+  "min_sum_D": 0,
+  "bound_sum": "0",
+  "slack_bytes": "0",
+  "argmin_old": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "argmin_new": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "n": 6,
+  "s": 0,
+  "min_sum_D": 16,
+  "bound_sum": "12",
+  "slack_bytes": "4",
+  "argmin_old": [
+   2,
+   2,
+   2
+  ],
+  "argmin_new": [
+   2,
+   1,
+   2,
+   2
+  ]
+ },
+ {
+  "n": 6,
+  "s": 1,
+  "min_sum_D": 13,
+  "bound_sum": "9",
+  "slack_bytes": "4",
+  "argmin_old": [
+   2,
+   1,
+   3
+  ],
+  "argmin_new": [
+   2,
+   1,
+   1,
+   3
+  ]
+ },
+ {
+  "n": 6,
+  "s": 2,
+  "min_sum_D": 8,
+  "bound_sum": "6",
+  "slack_bytes": "2",
+  "argmin_old": [
+   2,
+   1,
+   1,
+   2
+  ],
+  "argmin_new": [
+   2,
+   1,
+   1,
+   1,
+   2
+  ]
+ },
+ {
+  "n": 6,
+  "s": 3,
+  "min_sum_D": 9,
+  "bound_sum": "4",
+  "slack_bytes": "5",
+  "argmin_old": [
+   1,
+   1,
+   1,
+   3
+  ],
+  "argmin_new": [
+   1,
+   1,
+   1,
+   1,
+   3
+  ]
+ },
+ {
+  "n": 6,
+  "s": 4,
+  "min_sum_D": 4,
+  "bound_sum": "2",
+  "slack_bytes": "2",
+  "argmin_old": [
+   1,
+   1,
+   1,
+   1,
+   2
+  ],
+  "argmin_new": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   2
+  ]
+ },
+ {
+  "n": 6,
+  "s": 6,
+  "min_sum_D": 0,
+  "bound_sum": "0",
+  "slack_bytes": "0",
+  "argmin_old": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "argmin_new": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "n": 7,
+  "s": 0,
+  "min_sum_D": 21,
+  "bound_sum": "16",
+  "slack_bytes": "5",
+  "argmin_old": [
+   2,
+   2,
+   3
+  ],
+  "argmin_new": [
+   2,
+   2,
+   1,
+   3
+  ]
+ },
+ {
+  "n": 7,
+  "s": 1,
+  "min_sum_D": 16,
+  "bound_sum": "12",
+  "slack_bytes": "4",
+  "argmin_old": [
+   2,
+   1,
+   2,
+   2
+  ],
+  "argmin_new": [
+   2,
+   1,
+   1,
+   2,
+   2
+  ]
+ },
+ {
+  "n": 7,
+  "s": 2,
+  "min_sum_D": 13,
+  "bound_sum": "9",
+  "slack_bytes": "4",
+  "argmin_old": [
+   2,
+   1,
+   1,
+   3
+  ],
+  "argmin_new": [
+   2,
+   1,
+   1,
+   1,
+   3
+  ]
+ },
+ {
+  "n": 7,
+  "s": 3,
+  "min_sum_D": 8,
+  "bound_sum": "6",
+  "slack_bytes": "2",
+  "argmin_old": [
+   2,
+   1,
+   1,
+   1,
+   2
+  ],
+  "argmin_new": [
+   2,
+   1,
+   1,
+   1,
+   1,
+   2
+  ]
+ },
+ {
+  "n": 7,
+  "s": 4,
+  "min_sum_D": 9,
+  "bound_sum": "4",
+  "slack_bytes": "5",
+  "argmin_old": [
+   1,
+   1,
+   1,
+   1,
+   3
+  ],
+  "argmin_new": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   3
+  ]
+ },
+ {
+  "n": 7,
+  "s": 5,
+  "min_sum_D": 4,
+  "bound_sum": "2",
+  "slack_bytes": "2",
+  "argmin_old": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   2
+  ],
+  "argmin_new": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2
+  ]
+ },
+ {
+  "n": 7,
+  "s": 7,
+  "min_sum_D": 0,
+  "bound_sum": "0",
+  "slack_bytes": "0",
+  "argmin_old": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "argmin_new": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "n": 8,
+  "s": 0,
+  "min_sum_D": 24,
+  "bound_sum": "20",
+  "slack_bytes": "4",
+  "argmin_old": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "argmin_new": [
+   2,
+   2,
+   1,
+   2,
+   2
+  ]
+ },
+ {
+  "n": 8,
+  "s": 1,
+  "min_sum_D": 21,
+  "bound_sum": "16",
+  "slack_bytes": "5",
+  "argmin_old": [
+   2,
+   2,
+   1,
+   3
+  ],
+  "argmin_new": [
+   2,
+   2,
+   1,
+   1,
+   3
+  ]
+ },
+ {
+  "n": 8,
+  "s": 2,
+  "min_sum_D": 16,
+  "bound_sum": "12",
+  "slack_bytes": "4",
+  "argmin_old": [
+   2,
+   1,
+   1,
+   2,
+   2
+  ],
+  "argmin_new": [
+   2,
+   1,
+   1,
+   1,
+   2,
+   2
+  ]
+ },
+ {
+  "n": 8,
+  "s": 3,
+  "min_sum_D": 13,
+  "bound_sum": "9",
+  "slack_bytes": "4",
+  "argmin_old": [
+   2,
+   1,
+   1,
+   1,
+   3
+  ],
+  "argmin_new": [
+   2,
+   1,
+   1,
+   1,
+   1,
+   3
+  ]
+ },
+ {
+  "n": 8,
+  "s": 4,
+  "min_sum_D": 8,
+  "bound_sum": "6",
+  "slack_bytes": "2",
+  "argmin_old": [
+   2,
+   1,
+   1,
+   1,
+   1,
+   2
+  ],
+  "argmin_new": [
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2
+  ]
+ },
+ {
+  "n": 8,
+  "s": 5,
+  "min_sum_D": 9,
+  "bound_sum": "4",
+  "slack_bytes": "5",
+  "argmin_old": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   3
+  ],
+  "argmin_new": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   3
+  ]
+ },
+ {
+  "n": 8,
+  "s": 6,
+  "min_sum_D": 4,
+  "bound_sum": "2",
+  "slack_bytes": "2",
+  "argmin_old": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2
+  ],
+  "argmin_new": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2
+  ]
+ },
+ {
+  "n": 8,
+  "s": 8,
+  "min_sum_D": 0,
+  "bound_sum": "0",
+  "slack_bytes": "0",
+  "argmin_old": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "argmin_new": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ }
+]
